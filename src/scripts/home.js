@@ -292,7 +292,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       showcaseCards.forEach((card) => {
         const cat = card.getAttribute('data-showcase-category');
-        card.hidden = filter !== 'all' && cat !== filter;
+        const shouldHide = filter !== 'all' && cat !== filter;
+        card.hidden = shouldHide;
+        card.classList.toggle('hidden', shouldHide);
       });
     });
   });

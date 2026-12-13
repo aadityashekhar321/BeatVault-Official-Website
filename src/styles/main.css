@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  [hidden] {
+    display: none !important;
+  }
+
   html {
     scroll-behavior: smooth;
     color-scheme: dark;

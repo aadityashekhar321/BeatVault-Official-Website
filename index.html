@@ -372,20 +372,56 @@
           </div>
         </article>
 
-        <!-- Android Dual-Phone Showcase Card -->
+        <!-- Android Mobile Captures (4 Full Phone-Framed Screens) -->
         <article data-showcase-category="android" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
-          <div class="grid grid-cols-2 gap-2 p-3 bg-dark-surface-container-lowest">
-            <button type="button" class="overflow-hidden rounded border border-dark-outline-variant/50" data-lightbox-src="./assets/screenshots/android-home.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="BeatVault Android — Ingest &amp; Player" data-lightbox-desc="Native WebView UI backed by Chaquopy Python 3.11 and MediaPlaybackService notification controls.">
-              <img src="./assets/screenshots/android-home.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android mobile home screen showing Spotify, YouTube, Apple Music, SoundCloud ingest" class="w-full h-44 object-cover object-top group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
-            </button>
-            <button type="button" class="overflow-hidden rounded border border-dark-outline-variant/50" data-lightbox-src="./assets/screenshots/android-settings.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="BeatVault Android — Custom Phone Folder Picker" data-lightbox-desc="Pick Music/, Download/, or SD card paths via Android Storage Access Framework (SAF).">
-              <img src="./assets/screenshots/android-settings.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android settings screen showing MP3 192 kbps Recommended and custom phone folder picker" class="w-full h-44 object-cover object-top group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
-            </button>
-          </div>
+          <button type="button" class="relative block w-full aspect-[16/10] bg-gradient-to-br from-[#0B0E14] via-[#131C26] to-[#0B0E14] overflow-hidden" data-lightbox-src="./assets/screenshots/android-home.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="Android Ingest Gateway &amp; Search" data-lightbox-desc="Load Spotify, YouTube Music, Apple Music, or SoundCloud playlists directly on Android without API keys.">
+            <span class="absolute inset-y-2.5 left-1/2 -translate-x-1/2 aspect-[9/19.5] rounded-xl overflow-hidden border border-white/20 shadow-2xl bg-[#0B0E14] block">
+              <img src="./assets/screenshots/android-home.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android ingest home screen for Spotify, YouTube, Apple Music, and SoundCloud" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-surface-enter"/>
+            </span>
+          </button>
           <div class="p-gutter-md">
-            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Android App • android-v1.7.0</span>
-            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Native Kotlin + SAF Folder Selection</h3>
-            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Chaquopy Python engine + ffmpeg-kit JNI on-device with Share-sheet links &amp; in-app APK updater.</p>
+            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Android • Ingest Gateway</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Mobile Playlist &amp; Song Search</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Share links directly from Spotify or YouTube apps into BeatVault Android via Kotlin Intent handlers.</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="android" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block w-full aspect-[16/10] bg-gradient-to-br from-[#0B0E14] via-[#131C26] to-[#0B0E14] overflow-hidden" data-lightbox-src="./assets/screenshots/android-artwork.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="Android Vinyl Artwork &amp; Visualizer" data-lightbox-desc="Full-screen mobile Now Playing showcase with album art, real-time audio spectrum canvas, and lock-screen controls.">
+            <span class="absolute inset-y-2.5 left-1/2 -translate-x-1/2 aspect-[9/19.5] rounded-xl overflow-hidden border border-white/20 shadow-2xl bg-[#0B0E14] block">
+              <img src="./assets/screenshots/android-artwork.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android Now Playing vinyl artwork showcase with spectrum analyzer" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-surface-enter"/>
+            </span>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">Android • Artwork Stage</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Vinyl Platter &amp; Live Spectrum</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Backed by native Android MediaPlaybackService notifications and HTTP 206 byte-range scrubbing.</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="android" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block w-full aspect-[16/10] bg-gradient-to-br from-[#0B0E14] via-[#131C26] to-[#0B0E14] overflow-hidden" data-lightbox-src="./assets/screenshots/android-lyrics.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="Android Synced Karaoke Lyrics" data-lightbox-desc="Auto-scrolling LRCLIB lyrics viewer with font size controls and instant line sync.">
+            <span class="absolute inset-y-2.5 left-1/2 -translate-x-1/2 aspect-[9/19.5] rounded-xl overflow-hidden border border-white/20 shadow-2xl bg-[#0B0E14] block">
+              <img src="./assets/screenshots/android-lyrics.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android karaoke lyrics viewer showing timestamped LRCLIB sync" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-surface-enter"/>
+            </span>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">Android • Karaoke Lyrics</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Timecoded .LRC Reader on Mobile</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Reads embedded ID3 USLT frames and local .lrc files with auto-scroll lock and A-/A+ text scaling.</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="android" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block w-full aspect-[16/10] bg-gradient-to-br from-[#0B0E14] via-[#131C26] to-[#0B0E14] overflow-hidden" data-lightbox-src="./assets/screenshots/android-settings.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="Android Custom Phone Folder Picker &amp; Bitrates" data-lightbox-desc="Choose any Music/, Download/, or SD card folder via Android SAF and switch 128k/192k/320k/FLAC presets.">
+            <span class="absolute inset-y-2.5 left-1/2 -translate-x-1/2 aspect-[9/19.5] rounded-xl overflow-hidden border border-white/20 shadow-2xl bg-[#0B0E14] block">
+              <img src="./assets/screenshots/android-settings.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android Settings showing MP3 192 kbps Recommended and custom phone save folder picker" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-surface-enter"/>
+            </span>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Android • SAF Storage &amp; Updates</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Custom Phone Folder &amp; 1-Tap Updater</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Pick any save folder via Storage Access Framework and download new APK updates directly inside the app.</p>
           </div>
         </article>
       </div>
