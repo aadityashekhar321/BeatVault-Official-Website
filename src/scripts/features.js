@@ -67,13 +67,42 @@ const MINI_TRACKS = [
     pct: '63%',
     sec: 198,
   },
+  {
+    title: 'Solar Drift',
+    meta: 'BeatVault Studio • Sunset Amber Preview',
+    cover: './assets/images/cover-amber.svg',
+    total: '03:56',
+    cur: '02:22',
+    pct: '60%',
+    sec: 236,
+  },
 ];
 
 const ACCENT_THEMES = {
-  sonic: { name: 'Sonic Green', cover: './assets/images/cover-sonic.svg' },
-  cyan: { name: 'Cyber Cyan', cover: './assets/images/cover-cyan.svg' },
-  violet: { name: 'Velvet Violet', cover: './assets/images/cover-violet.svg' },
-  amber: { name: 'Sunset Amber', cover: './assets/images/cover-amber.svg' },
+  sonic: {
+    name: 'Sonic Green',
+    cover: './assets/images/cover-sonic.svg',
+    accent: '#68DCA6',
+    ringClasses: ['ring-light-primary', 'dark:ring-dark-primary'],
+  },
+  cyan: {
+    name: 'Cyber Cyan',
+    cover: './assets/images/cover-cyan.svg',
+    accent: '#93CCFF',
+    ringClasses: ['ring-light-tertiary', 'dark:ring-dark-tertiary'],
+  },
+  violet: {
+    name: 'Velvet Violet',
+    cover: './assets/images/cover-violet.svg',
+    accent: '#CCBEFF',
+    ringClasses: ['ring-light-secondary', 'dark:ring-dark-secondary'],
+  },
+  amber: {
+    name: 'Sunset Amber',
+    cover: './assets/images/cover-amber.svg',
+    accent: '#F59E0B',
+    ringClasses: ['ring-sunset-amber'],
+  },
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -132,6 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
     fVinylToggle.textContent = featureSpinning ? 'Pause disc' : 'Spin disc';
   });
 
+  const ALL_RING_CLASSES = [
+    'ring-light-primary',
+    'dark:ring-dark-primary',
+    'ring-light-tertiary',
+    'dark:ring-dark-tertiary',
+    'ring-light-secondary',
+    'dark:ring-dark-secondary',
+    'ring-sunset-amber',
+  ];
+
   fThemeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.getAttribute('data-f-theme');
@@ -139,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!theme) return;
       if (fThemeArt) {
         fThemeArt.src = theme.cover;
+        fThemeArt.style.borderColor = theme.accent;
         animateSwap(fThemeArt, { duration: 220, y: 0, scale: 0.94 });
       }
       if (fThemeName) {
@@ -150,8 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
         b.setAttribute('aria-pressed', String(active));
         b.classList.toggle('ring-2', active);
         b.classList.toggle('ring-offset-2', active);
-        b.classList.toggle('ring-light-primary', active);
-        b.classList.toggle('dark:ring-dark-primary', active);
+        b.classList.remove(...ALL_RING_CLASSES);
+        if (active) {
+          b.classList.add(...theme.ringClasses);
+        }
         b.classList.toggle('opacity-70', !active);
       });
     });

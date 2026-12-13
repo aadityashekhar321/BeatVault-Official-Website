@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Downloads &amp; Releases — BeatVault</title>
-  <meta name="description" content="Download BeatVault v1.7.0 for Windows Desktop (.exe installer &amp; portable) and Android APK (android-v1.7.0), verify SHA256 checksums, or build from Python/Gradle source."/>
+  <meta name="description" content="Download BeatVault v1.7.0 for Windows Desktop (.exe installer &amp; portable) and Android APK (android-v1.7.1), verify SHA256 checksums, or build from Python/Gradle source."/>
   <link rel="icon" href="./assets/images/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="./assets/images/logo-192.png"/>
   <script>
@@ -212,8 +212,13 @@
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <!-- Source CLI Box -->
         <div class="lg:col-span-6">
-          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Developer Setup</span>
-          <h2 class="font-display text-headline-md mt-1 mb-4">Run or compile from source.</h2>
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Developer Setup &amp; Source Repos</span>
+          <h2 class="font-display text-headline-md mt-1 mb-3">Run or compile from source.</h2>
+          <div class="flex flex-wrap gap-2 mb-4 font-mono text-label-sm">
+            <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary">Desktop GUI Repo ↗</a>
+            <a href="https://github.com/aadityashekhar321/BeatVault/tree/main/BeatVault-Android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-tertiary dark:hover:border-dark-tertiary">Android APK Source ↗</a>
+            <a href="https://github.com/aadityashekhar321/BeatVault-Official-Website" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary">Website Repo ↗</a>
+          </div>
 
           <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
             <div class="px-3 py-2 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
@@ -253,11 +258,11 @@ python main.py</pre>
             </article>
             <article class="p-4 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
               <div class="flex items-center justify-between mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary/15 dark:bg-dark-tertiary/15 text-light-tertiary dark:text-dark-tertiary font-mono text-label-sm">android-v1.7.0</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary/15 dark:bg-dark-tertiary/15 text-light-tertiary dark:text-dark-tertiary font-mono text-label-sm">android-v1.7.1</span>
                 <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Android APK</span>
               </div>
               <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Custom SAF phone folder picker, MediaPlaybackService lock-screen controls, ffmpeg-kit JNI, and in-app 1-tap APK auto-updater popup.
+                Play Protect hardened release: removes internal APK dropper &amp; REQUEST_INSTALL_PACKAGES, tightens WebView/network policies, and keeps automatic update alerts + 1-tap browser APK downloads.
               </p>
             </article>
           </div>
@@ -273,7 +278,9 @@ python main.py</pre>
         <a href="./index.html" class="hover:text-light-primary dark:hover:text-dark-primary">Overview</a>
         <a href="./features.html" class="hover:text-light-primary dark:hover:text-dark-primary">Features</a>
         <a href="./docs.html" class="hover:text-light-primary dark:hover:text-dark-primary">Docs</a>
-        <a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">GitHub Releases</a>
+        <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">App &amp; Android Repo</a>
+        <a href="https://github.com/aadityashekhar321/BeatVault-Official-Website" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Website Repo</a>
+        <a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Releases</a>
       </div>
     </div>
   </footer>

@@ -35,7 +35,7 @@ const API_ENDPOINTS = {
     method: 'GET /api/health',
     json: `{
   "ok": true,
-  "version": "1.7.0",
+  "version": "1.7.1",
   "port": 18765
 }`,
     m1: 'BeatVaultMobileServer',

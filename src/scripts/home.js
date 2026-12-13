@@ -55,28 +55,50 @@ export const CONSOLE_TRACKS = [
       { time: '02:30', text: 'Every chorus saved to keep offline', active: false },
     ],
   },
+  {
+    title: 'Solar Drift',
+    artist: 'Aether Pulse • Horizon Gold',
+    theme: 'amber',
+    themeName: 'Sunset Amber',
+    cover: './assets/images/cover-amber.svg',
+    durationSec: 236,
+    durationLabel: '03:56',
+    curSec: 142,
+    curLabel: '02:22',
+    pct: 60,
+    lyrics: [
+      { time: '00:24', text: 'Amber dials warm under low light', active: false },
+      { time: '01:18', text: 'ID3 artwork sealed inside every frame', active: false },
+      { time: '02:22', text: 'Sunset resonance spinning clean offline', active: true },
+      { time: '03:05', text: 'Four studio accents synced end to end', active: false },
+    ],
+  },
 ];
 
 const THEME_MAP = {
   sonic: {
     name: 'Sonic Green',
     cover: './assets/images/cover-sonic.svg',
-    ringClass: 'ring-light-primary dark:ring-dark-primary',
+    accent: '#68DCA6',
+    ringClasses: ['ring-light-primary', 'dark:ring-dark-primary'],
   },
   cyan: {
     name: 'Cyber Cyan',
     cover: './assets/images/cover-cyan.svg',
-    ringClass: 'ring-light-tertiary dark:ring-dark-tertiary',
+    accent: '#93CCFF',
+    ringClasses: ['ring-light-tertiary', 'dark:ring-dark-tertiary'],
   },
   violet: {
     name: 'Velvet Violet',
     cover: './assets/images/cover-violet.svg',
-    ringClass: 'ring-light-secondary dark:ring-dark-secondary',
+    accent: '#CCBEFF',
+    ringClasses: ['ring-light-secondary', 'dark:ring-dark-secondary'],
   },
   amber: {
     name: 'Sunset Amber',
     cover: './assets/images/cover-amber.svg',
-    ringClass: 'ring-sunset-amber',
+    accent: '#F59E0B',
+    ringClasses: ['ring-sunset-amber'],
   },
 };
 
@@ -105,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const trackMetaEl = document.getElementById('hero-track-meta');
   const formatBadgeEl = document.getElementById('hero-format-badge');
   const themeBadgeEl = document.getElementById('hero-theme-badge');
+  const themeDotEl = document.getElementById('hero-theme-dot');
   const lyricsBody = document.getElementById('hero-lyrics-body');
 
   const seekTrack = document.getElementById('hero-seek-track');
@@ -184,12 +207,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const ALL_RING_CLASSES = [
+    'ring-light-primary',
+    'dark:ring-dark-primary',
+    'ring-light-tertiary',
+    'dark:ring-dark-tertiary',
+    'ring-light-secondary',
+    'dark:ring-dark-secondary',
+    'ring-sunset-amber',
+  ];
+
   function applyThemeSelection(themeKey) {
     const info = THEME_MAP[themeKey] || THEME_MAP.sonic;
     activeThemeKey = themeKey;
     if (vinylArt) {
       vinylArt.src = info.cover;
+      vinylArt.style.borderColor = info.accent;
       animateSwap(vinylArt, { duration: 240, y: 0, scale: 0.94 });
+    }
+    if (themeDotEl) {
+      themeDotEl.style.backgroundColor = info.accent;
+    }
+    if (seekFill) {
+      seekFill.style.backgroundColor = info.accent;
     }
     if (themeBadgeEl) {
       themeBadgeEl.textContent = info.name;
@@ -199,10 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const selected = b.getAttribute('data-console-theme') === themeKey;
       b.setAttribute('aria-pressed', String(selected));
       b.classList.toggle('ring-2', selected);
-      b.classList.toggle('ring-light-primary', selected);
-      b.classList.toggle('dark:ring-dark-primary', selected);
       b.classList.toggle('bg-light-surface-container-high', selected);
       b.classList.toggle('dark:bg-dark-surface-container-high', selected);
+      b.classList.remove(...ALL_RING_CLASSES);
+      if (selected) {
+        b.classList.add(...info.ringClasses);
+      }
     });
   }
 

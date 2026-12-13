@@ -77,11 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (spotNotes) spotNotes.href = win.releasePageUrl;
     } else {
       if (spotPlatformPill) spotPlatformPill.textContent = `TAG: ${and.tag.toUpperCase()}`;
-      if (spotMeta) spotMeta.textContent = `${and.platform} • v${and.version} (code ${and.versionCode || 170})`;
+      if (spotMeta) spotMeta.textContent = `${and.platform} • v${and.version} (code ${and.versionCode || 171})`;
       if (spotTitle) spotTitle.textContent = and.apk.filename;
       if (spotDesc) {
         spotDesc.textContent =
-          'Standalone Kotlin + Chaquopy Python 3.11 APK powered by ffmpeg-kit-audio JNI, MediaPlaybackService notification controls, custom phone folder picker (SAF), and 1-tap in-app update installer.';
+          'Standalone Kotlin + Chaquopy Python 3.11 APK powered by ffmpeg-kit-audio JNI, MediaPlaybackService notification controls, custom phone folder picker (SAF), and automatic release alerts with 1-tap browser updates.';
       }
       if (spotSpecs) {
         spotSpecs.textContent = `${and.apk.sizeLabel} • Built cleanly by GitHub Actions (${and.tag})`;

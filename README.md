@@ -2,6 +2,13 @@
 
 The official multi-page static product website for **[BeatVault](https://github.com/aadityashekhar321/BeatVault)** — the open-source, keyless Windows Desktop & Android audio archival and synchronized lyrics studio built with Python, PyWebView, FFmpeg, Mutagen, and Chaquopy.
 
+| Project Resource | Link |
+| :--- | :--- |
+| **Live Official Website** | [beatvault-app.pages.dev](https://beatvault-app.pages.dev/) |
+| **Website Repository** | [aadityashekhar321/BeatVault-Official-Website](https://github.com/aadityashekhar321/BeatVault-Official-Website) |
+| **Desktop GUI & Main App Repo** | [aadityashekhar321/BeatVault](https://github.com/aadityashekhar321/BeatVault) ([Desktop GUI `gui/`](https://github.com/aadityashekhar321/BeatVault/tree/main/gui)) |
+| **Android APK Source (`android-v1.7.1`)** | [BeatVault-Android](https://github.com/aadityashekhar321/BeatVault/tree/main/BeatVault-Android) |
+
 This project lives in its own isolated repository directory (`BeatVault-Official-Website`) so website dependencies, builds, and deployments remain completely decoupled from the BeatVault desktop and Android source codebase.
 
 ---
@@ -11,7 +18,7 @@ This project lives in its own isolated repository directory (`BeatVault-Official
 - **Framework / Build Tooling:** Vite (`v6.4`) + compiled Tailwind CSS (`v3.4`) + modular Vanilla ES Modules (zero heavy runtime JS framework overhead, zero Tailwind Play CDN dependency in production).
 - **Theme System:** Obsidian Sonic Design System (`Sora`, `Geist`, `Geist Mono`) with persistent Dark Obsidian (default) & Light Studio toggle.
 - **Pages:**
-  - `index.html` — Product overview, interactive Vinyl/Lyrics/Theme studio console preview, authentic v1.7.0 desktop/Android screenshot gallery with native `<dialog>` lightbox, direct Windows & Android download cards, source quickstart, and keyboard shortcuts.
+  - `index.html` — Product overview, interactive 4-theme Vinyl/Lyrics studio console preview, Windows (`v1.7.0`) & Android (`v1.7.1`) screenshot gallery with native `<dialog>` lightbox, direct download cards, source quickstart, and keyboard shortcuts.
   - `features.html` — Interactive 4-stage pipeline explorer (`platform_service.py`, `downloader.py`, FFmpeg / `ffmpeg-kit-audio` JNI, Mutagen + LRCLIB), accent theme switcher, duplicate scanner preview, mini-player demo, synced lyrics demo, and Windows vs Android parity table.
   - `downloads.html` — Live GitHub Releases API hydration (`v*` Windows vs `android-v*` Android separation) with static fallback, interactive platform switcher, verified SHA256 checksum copy buttons, source/test CLI commands, and changelog.
   - `docs.html` — Layer inspector (Core Python / Windows Shell / Android Bridge), interactive local loopback HTTP route explorer (`/api/health`, `/api/load_playlist`, `/api/start_download`, `/api/stream`), HTTP 206 byte-range scrubber demo, and real config/storage paths.
@@ -40,7 +47,7 @@ BeatVault-Official-Website/
 ├── public/
 │   └── assets/
 │       ├── images/                   # Optimized app logos, favicon & studio vinyl SVG covers
-│       └── screenshots/              # Captured BeatVault v1.7.0 Desktop & Android UI WebP previews
+│       └── screenshots/              # Captured BeatVault Desktop (v1.7.0) & Android (v1.7.1) UI WebP previews
 ├── tailwind.config.js                # Obsidian Sonic design tokens (light/dark colors, type, spacing)
 ├── postcss.config.js
 ├── vite.config.js                    # Multi-page static build config (`base: './'`)
@@ -118,7 +125,7 @@ git branch -M main
 git add .
 git status
 git commit -m "feat: initial production BeatVault official website"
-git remote add origin https://github.com/aadityashekhar321/<your-website-repo>.git
+git remote add origin https://github.com/aadityashekhar321/BeatVault-Official-Website.git
 git push -u origin main
 ```
 
