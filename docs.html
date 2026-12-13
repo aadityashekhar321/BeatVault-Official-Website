@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Architecture, API &amp; Storage Docs — BeatVault</title>
+  <meta name="description" content="Technical documentation for BeatVault v1.7.0: Python/PyWebView/Android stack architecture, local loopback HTTP 206 endpoints, configuration paths, and keyboard shortcuts."/>
+  <link rel="icon" href="./assets/images/favicon.ico" sizes="any"/>
+  <link rel="apple-touch-icon" href="./assets/images/logo-192.png"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bv-site-theme');
+        if (saved === 'light') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..600,0..1,0"/>
+  <link rel="stylesheet" href="./src/styles/main.css"/>
+  <script type="module" src="./src/scripts/main.js"></script>
+  <script type="module" src="./src/scripts/docs.js"></script>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-sans antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary text-label-lg">Skip to main content</a>
+
+  <header class="sticky top-0 z-40 h-16 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-md">
+      <a href="./index.html" class="flex items-center gap-gutter-sm">
+        <img src="./assets/images/logo-mark.webp" width="32" height="32" alt="BeatVault logo" class="w-8 h-8 rounded object-contain"/>
+        <span class="font-display text-title-lg tracking-tight">BeatVault</span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-release-text="win.version">v1.7.0</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="./index.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Overview</a>
+        <a href="./features.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Features</a>
+        <a href="./downloads.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Downloads</a>
+        <a href="./docs.html" aria-current="page" class="text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Docs</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors" aria-pressed="false" aria-label="Switch to light studio mode">
+          <span class="material-symbols-outlined text-[18px]" data-theme-icon aria-hidden="true">light_mode</span>
+          <span class="hidden lg:inline" data-theme-label>Light</span>
+        </button>
+        <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+          <span>GitHub</span>
+        </a>
+        <a href="./downloads.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span class="hidden sm:inline">Download</span>
+          <span data-release-text="win.version">v1.7.0</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
+        <a href="./index.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Overview</a>
+        <a href="./features.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Features</a>
+        <a href="./downloads.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Downloads</a>
+        <a href="./docs.html" aria-current="page" class="px-3 py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-lg text-light-primary dark:text-dark-primary">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Docs Header & Layer Stack Inspector -->
+    <section class="studio-grid border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 py-14 md:py-20">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="max-w-3xl mb-gutter-xl">
+          <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary uppercase tracking-wider">Developer &amp; User Reference</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg mt-2 mb-4">Architecture &amp; Stack Reference.</h1>
+          <p class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Every file path, IPC route, storage folder, and dependency listed below maps directly to BeatVault v1.7.0's audited Python, PyWebView, and Kotlin/Chaquopy source trees.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div role="tablist" aria-label="Architecture layers" class="lg:col-span-4 flex flex-col gap-3">
+            <button type="button" role="tab" aria-selected="true" data-layer="core" class="layer-tab text-left p-4 rounded-lg border border-light-tertiary dark:border-dark-tertiary bg-light-surface-container-high dark:bg-dark-surface-container-high transition-colors">
+              <div class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">LAYER 01</div>
+              <div class="font-display text-title-md mt-0.5">Core Python Pipeline</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-layer="desktop" class="layer-tab text-left p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors">
+              <div class="font-mono text-label-sm text-light-primary dark:text-dark-primary">LAYER 02</div>
+              <div class="font-display text-title-md mt-0.5">Windows Desktop Shell</div>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-layer="android" class="layer-tab text-left p-4 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors">
+              <div class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">LAYER 03</div>
+              <div class="font-display text-title-md mt-0.5">Android Native Bridge</div>
+            </button>
+          </div>
+
+          <div class="lg:col-span-8 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <h2 id="layer-title" class="font-display text-headline-md">Core Ingest &amp; Transcoding Pipeline</h2>
+              <span id="layer-runtime" class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Python 3.11 • Shared Desktop &amp; Mobile</span>
+            </div>
+            <p id="layer-desc" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
+              Handles keyless Spotify embed parsing, YouTube/YouTube Music, Apple Music, SoundCloud extraction, ThreadPoolExecutor downloads with pause/resume/cancel events, fuzzy folder duplicate checks, and ID3v2.3 + LRCLIB tagging.
+            </p>
+            <div class="grid grid-cols-1 gap-3 font-mono text-mono-sm">
+              <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">MODULES: </span>
+                <span id="layer-modules" class="text-light-primary dark:text-dark-primary">platform_service.py, spotify_service.py, downloader.py, lyrics_service.py, duplicate_detector.py</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <div class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">IPC BRIDGE</div>
+                  <div id="layer-bridge">AppAPI / AndroidAppAPI</div>
+                </div>
+                <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <div class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">OUTPUT ARTIFACT</div>
+                  <div id="layer-output">MP3 (128/192/320k CBR) / FLAC + .lrc</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local HTTP API Explorer + HTTP 206 Scrubbing Preview -->
+    <section class="py-16 max-w-7xl mx-auto px-gutter-md md:px-page-margin" data-reveal>
+      <div class="mb-gutter-xl">
+        <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Loopback IPC Reference</span>
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg mt-1">Browser-mode &amp; Android local HTTP routes.</h2>
+        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2 max-w-2xl">
+          Desktop runs natively over PyWebView IPC or falls back to <code class="font-mono text-mono-sm">python main.py --browser --port 8080</code>. Android serves UI &amp; byte-range audio locally on <code class="font-mono text-mono-sm">127.0.0.1</code>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-7 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+          <div class="px-3 py-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div role="tablist" aria-label="Loopback endpoints" class="flex flex-wrap gap-1">
+              <button type="button" role="tab" aria-selected="true" data-api="health" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary">/api/health</button>
+              <button type="button" role="tab" aria-selected="false" data-api="playlist" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/load_playlist</button>
+              <button type="button" role="tab" aria-selected="false" data-api="download" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/start_download</button>
+              <button type="button" role="tab" aria-selected="false" data-api="stream" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/stream</button>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="api-ping-btn" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm">
+                <span id="api-ping-label">Simulate Ping</span>
+              </button>
+              <button type="button" data-copy-target="#api-json" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm">
+                <span data-copy-label>Copy JSON</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4">
+            <div id="api-method" class="font-mono text-label-sm text-light-primary dark:text-dark-primary mb-2">GET /api/health</div>
+            <pre id="api-json" class="p-4 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm overflow-x-auto">{
+  "ok": true,
+  "version": "1.7.0",
+  "port": 18765
+}</pre>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <div class="p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest" id="api-meta-1">BeatVaultMobileServer</div>
+              <div class="p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest" id="api-meta-2">200 OK • Loopback Health</div>
+              <div class="p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest" id="api-meta-3">127.0.0.1 Local Only</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Byte-Range Scrubbing Widget -->
+        <div class="lg:col-span-5 p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase">HTTP 206 Byte-Range Preview</span>
+            <div id="docs-eq-bars" class="eq-paused flex items-end gap-1 h-5" aria-hidden="true">
+              <span class="eq-bar eq-bar-1 w-1 h-4 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span class="eq-bar eq-bar-2 w-1 h-3 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+              <span class="eq-bar eq-bar-3 w-1 h-5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            </div>
+          </div>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <code class="font-mono text-mono-sm">/api/stream</code> serves local MP3, FLAC, and audio files in 64 KB <code class="font-mono text-mono-sm">Accept-Ranges: bytes</code> chunks so instant timeline scrubbing works cleanly offline.
+          </p>
+          <div class="p-3 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-3 mb-2">
+              <button id="docs-play-btn" type="button" class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center" aria-label="Play HTTP 206 stream preview">
+                <span id="docs-play-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              </button>
+              <span class="font-mono text-mono-sm tabular-nums"><span id="docs-time-cur">00:00</span> / 03:42</span>
+            </div>
+            <div id="docs-seek-track" class="h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest cursor-pointer overflow-hidden">
+              <div id="docs-seek-fill" class="h-full bg-light-tertiary dark:bg-dark-tertiary rounded-full transition-[width] duration-state-change" style="width: 18%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Local Config & Default Paths -->
+    <section class="py-16 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60" data-reveal>
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="mb-gutter-lg">
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Storage &amp; Persistence Paths</span>
+          <h2 class="font-display text-headline-md mt-1">Where BeatVault saves music and preferences.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="p-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-mono text-label-sm text-light-primary dark:text-dark-primary mb-1">WINDOWS SETTINGS CONFIG</div>
+              <code class="font-mono text-mono-sm break-all">%APPDATA%\BeatVault\settings.json</code>
+            </div>
+            <button type="button" data-copy-text="%APPDATA%\BeatVault\settings.json" class="px-3 py-1.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm shrink-0">Copy</button>
+          </div>
+
+          <div class="p-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-mono text-label-sm text-light-primary dark:text-dark-primary mb-1">WINDOWS DEFAULT MUSIC FOLDER</div>
+              <code class="font-mono text-mono-sm break-all">%USERPROFILE%\Music\BeatVault Downloads</code>
+            </div>
+            <button type="button" data-copy-text="%USERPROFILE%\Music\BeatVault Downloads" class="px-3 py-1.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm shrink-0">Copy</button>
+          </div>
+
+          <div class="p-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary mb-1">ANDROID DEFAULT VAULT</div>
+              <code class="font-mono text-mono-sm break-all">Music/BeatVault (or custom SAF phone folder)</code>
+            </div>
+            <button type="button" data-copy-text="Music/BeatVault" class="px-3 py-1.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm shrink-0">Copy</button>
+          </div>
+
+          <div class="p-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary mb-1">FULL AUTOMATED TEST SUITE</div>
+              <code class="font-mono text-mono-sm break-all">python run_tests.py (177 desktop + 9 android)</code>
+            </div>
+            <button type="button" data-copy-text="python run_tests.py" class="px-3 py-1.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm shrink-0">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background py-10">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span>BeatVault • MIT License © 2026 Aaditya Shekhar</span>
+      <div class="flex flex-wrap gap-5">
+        <a href="./index.html" class="hover:text-light-primary dark:hover:text-dark-primary">Overview</a>
+        <a href="./features.html" class="hover:text-light-primary dark:hover:text-dark-primary">Features</a>
+        <a href="./downloads.html" class="hover:text-light-primary dark:hover:text-dark-primary">Downloads</a>
+        <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BeatVault — Studio-Grade Music Archival &amp; Synced Lyrics Workstation</title>
+  <meta name="description" content="Official BeatVault product site. Download BeatVault v1.7.0 for Windows Desktop and Android APK: multi-platform audio archival, FFmpeg MP3/FLAC encoding, LRCLIB synced lyrics, and zero API key setup."/>
+  <meta property="og:title" content="BeatVault — Lossless Music Archival &amp; Synced Lyrics Studio"/>
+  <meta property="og:description" content="Archive playlists and tracks from Spotify, YouTube Music, Apple Music, and SoundCloud with embedded ID3v2.3 tags, album art, and synced .lrc lyrics on Windows and Android."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="./assets/images/logo-512.png"/>
+  <link rel="icon" href="./assets/images/favicon.ico" sizes="any"/>
+  <link rel="apple-touch-icon" href="./assets/images/logo-192.png"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bv-site-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..600,0..1,0"/>
+  <link rel="stylesheet" href="./src/styles/main.css"/>
+  <script type="module" src="./src/scripts/main.js"></script>
+  <script type="module" src="./src/scripts/home.js"></script>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-sans antialiased selection:bg-light-primary/25 dark:selection:bg-dark-primary/25">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary text-label-lg">
+    Skip to main content
+  </a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 h-16 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-md">
+      <a href="./index.html" class="flex items-center gap-gutter-sm group">
+        <img src="./assets/images/logo-mark.webp" width="32" height="32" alt="BeatVault logo" class="w-8 h-8 rounded object-contain"/>
+        <span class="font-display text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface">BeatVault</span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-release-text="win.version">v1.7.0</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="./index.html" aria-current="page" class="text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Overview</a>
+        <a href="./features.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Features</a>
+        <a href="./downloads.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Downloads</a>
+        <a href="./docs.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Docs</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-sm font-mono transition-colors duration-state-change" aria-pressed="false" aria-label="Switch to light studio mode">
+          <span class="material-symbols-outlined text-[18px]" data-theme-icon aria-hidden="true">light_mode</span>
+          <span class="hidden lg:inline" data-theme-label>Light</span>
+        </button>
+
+        <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface text-label-sm font-mono transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+          <span>GitHub</span>
+        </a>
+
+        <a href="./downloads.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span class="hidden sm:inline">Download</span>
+          <span data-release-text="win.version">v1.7.0</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="md:hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
+        <a href="./index.html" aria-current="page" class="px-3 py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-lg text-light-primary dark:text-dark-primary">Overview</a>
+        <a href="./features.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Features</a>
+        <a href="./downloads.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Downloads</a>
+        <a href="./docs.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Docs</a>
+        <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-between">
+          <span>GitHub Repository</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section + Interactive Studio Console -->
+    <section class="relative overflow-hidden studio-grid border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 py-12 md:py-20">
+      <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-light-primary/10 dark:bg-dark-primary/10 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-label-sm font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-lg">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span>Windows &amp; Android • MIT Open Source • 186 Tests Passing</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-md">
+            Archive music with <span class="text-light-primary dark:text-dark-primary">lossless studio fidelity.</span>
+          </h1>
+
+          <p class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl mb-gutter-xl">
+            Keyless playlist resolution from Spotify, YouTube Music, Apple Music, and SoundCloud. Transcode via FFmpeg into MP3 or FLAC with embedded ID3v2.3 artwork and time-synced LRCLIB lyrics—offline on Windows and Android.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md mb-gutter-lg">
+            <a data-release-href="win.installer.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/v1.7.0/BeatVault-Setup.exe" class="inline-flex items-center gap-2 px-5 py-3 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">desktop_windows</span>
+              <span>Download Windows</span>
+              <span class="font-mono text-label-sm opacity-85" data-release-text="win.version">v1.7.0</span>
+            </a>
+
+            <a data-release-href="android.apk.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/android-v1.7.0/BeatVault-v1.7.0-android-debug.apk" class="inline-flex items-center gap-2 px-5 py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">android</span>
+              <span>Get Android APK</span>
+              <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary" data-release-text="android.version">v1.7.0</span>
+            </a>
+
+            <a href="#interface-previews" class="inline-flex items-center gap-1.5 px-4 py-3 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+              <span>See App UI</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-label-sm font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+              Zero Developer API Keys Needed
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">memory</span>
+              FFmpeg 6.1 &amp; ffmpeg-kit JNI
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">lyrics</span>
+              Synced .lrc + ID3 USLT Frames
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Obsidian Sonic Studio Console -->
+        <div class="mt-12 md:mt-16 max-w-5xl mx-auto rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-2xl">
+          <div class="px-gutter-md py-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-error/70 dark:bg-dark-error/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-sunset-amber/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                beatvault://studio-console/interactive-preview
+              </span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div role="tablist" aria-label="Console preview view" class="inline-flex p-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <button id="tab-vinyl" type="button" role="tab" aria-selected="true" aria-controls="panel-vinyl" class="px-3 py-1 rounded-sm text-label-sm font-mono transition-colors bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">
+                  Vinyl Stage
+                </button>
+                <button id="tab-lyrics" type="button" role="tab" aria-selected="false" aria-controls="panel-lyrics" class="px-3 py-1 rounded-sm text-label-sm font-mono transition-colors text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  Synced Lyrics
+                </button>
+              </div>
+              <span id="hero-format-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">
+                MP3 • 192 kbps (Rec.)
+              </span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left Visual Pane -->
+            <div class="lg:col-span-6">
+              <div id="panel-vinyl" role="tabpanel" aria-labelledby="tab-vinyl" class="flex flex-col items-center justify-center py-4">
+                <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                  <div id="hero-vinyl-spinner" class="vinyl-disc vinyl-spinning w-full h-full rounded-full border border-light-outline-variant dark:border-dark-outline-variant p-10 shadow-xl flex items-center justify-center">
+                    <img id="hero-vinyl-art" src="./assets/images/cover-sonic.svg" width="176" height="176" alt="BeatVault vinyl artwork preview" class="w-full h-full rounded-full object-cover border-2 border-light-primary/60 dark:border-dark-primary/60"/>
+                  </div>
+                </div>
+                <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+                  <span id="hero-theme-badge" class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">Sonic Green</span>
+                </div>
+              </div>
+
+              <div id="panel-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" hidden class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wider">LRCLIB Timecoded Sidecar</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap line to seek</span>
+                </div>
+                <div id="hero-lyrics-body" class="flex flex-col gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Right Track Controls & Configuration Matrix -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg min-w-0">
+              <div class="flex items-start justify-between gap-4">
+                <div class="min-w-0">
+                  <div class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider mb-1">Interactive Player Demo</div>
+                  <h2 id="hero-track-title" class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface truncate">Midnight Telemetry</h2>
+                  <p id="hero-track-meta" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Kaelen Vance • Signal Horizon • MP3 • 192 kbps (Rec.)</p>
+                </div>
+                <div id="hero-eq-bars" class="flex items-end gap-1 h-7 shrink-0 pt-2" aria-hidden="true">
+                  <span class="eq-bar eq-bar-1 w-1.5 h-6 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+                  <span class="eq-bar eq-bar-2 w-1.5 h-4 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+                  <span class="eq-bar eq-bar-3 w-1.5 h-7 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+                  <span class="eq-bar eq-bar-4 w-1.5 h-5 rounded-full bg-light-secondary dark:bg-dark-secondary"></span>
+                </div>
+              </div>
+
+              <!-- Scrub Bar & Playback Controls -->
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-md mb-3">
+                  <div class="flex items-center gap-2">
+                    <button id="hero-prev-btn" type="button" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors" aria-label="Previous demo track">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_previous</span>
+                    </button>
+                    <button id="hero-play-btn" type="button" class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors" aria-label="Pause preview animation">
+                      <span id="hero-play-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span>
+                    </button>
+                    <button id="hero-next-btn" type="button" class="w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors" aria-label="Next demo track">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_next</span>
+                    </button>
+                  </div>
+                  <div class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span id="hero-time-cur">01:42</span> / <span id="hero-time-total">03:42</span>
+                  </div>
+                </div>
+
+                <div id="hero-seek-track" class="h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest cursor-pointer overflow-hidden" role="slider" aria-label="Playback seek preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46" tabindex="0">
+                  <div id="hero-seek-fill" class="h-full bg-light-primary dark:bg-dark-primary rounded-full transition-[width] duration-state-change" style="width: 46%;"></div>
+                </div>
+              </div>
+
+              <!-- Format Preset & Accent Theme Switchers -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">TARGET OUTPUT PRESET</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-console-format="192" aria-pressed="true" class="px-2.5 py-1.5 rounded font-mono text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors">192k Rec.</button>
+                    <button type="button" data-console-format="320" aria-pressed="false" class="px-2.5 py-1.5 rounded font-mono text-label-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant transition-colors">320k MP3</button>
+                    <button type="button" data-console-format="flac" aria-pressed="false" class="px-2.5 py-1.5 rounded font-mono text-label-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant transition-colors">FLAC</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">PERSISTENT ACCENT THEME</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-console-theme="sonic" aria-pressed="true" aria-label="Sonic Green theme" class="w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center ring-2 ring-light-primary dark:ring-dark-primary">
+                      <span class="w-3.5 h-3.5 rounded-full bg-[#68DCA6]"></span>
+                    </button>
+                    <button type="button" data-console-theme="cyan" aria-pressed="false" aria-label="Cyber Cyan theme" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+                      <span class="w-3.5 h-3.5 rounded-full bg-[#93CCFF]"></span>
+                    </button>
+                    <button type="button" data-console-theme="violet" aria-pressed="false" aria-label="Velvet Violet theme" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+                      <span class="w-3.5 h-3.5 rounded-full bg-[#CCBEFF]"></span>
+                    </button>
+                    <button type="button" data-console-theme="amber" aria-pressed="false" aria-label="Sunset Amber theme" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+                      <span class="w-3.5 h-3.5 rounded-full bg-[#F59E0B]"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Telemetry Strip -->
+    <section class="border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low dark:bg-dark-surface-container-low py-8">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <div>
+          <div class="font-display text-headline-md text-light-primary dark:text-dark-primary tabular-nums">4 Platforms</div>
+          <div class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Spotify, YouTube Music, Apple Music &amp; SoundCloud</div>
+        </div>
+        <div>
+          <div class="font-display text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums">MP3 + FLAC</div>
+          <div class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">128k / 192k Rec. / 320k CBR &amp; Lossless Audio</div>
+        </div>
+        <div>
+          <div class="font-display text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">Win &amp; Android</div>
+          <div class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PyWebView Desktop &amp; Native Chaquopy APK</div>
+        </div>
+        <div>
+          <div class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">186 / 186</div>
+          <div class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Automated Desktop &amp; Android Tests Passing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentic BeatVault Interface Previews -->
+    <section id="interface-previews" class="py-16 md:py-24 max-w-7xl mx-auto px-gutter-md md:px-page-margin" data-reveal>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div>
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Real v1.7.0 Interface</span>
+          <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-1">
+            Inspect every workspace before installing.
+          </h2>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2 max-w-2xl">
+            Actual captures of BeatVault v1.7.0 running on Windows Desktop and Android—click any preview card to zoom in full screen.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter interface screenshots">
+          <button type="button" data-showcase-filter="all" aria-pressed="true" class="px-3.5 py-2 rounded font-mono text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors">All Views</button>
+          <button type="button" data-showcase-filter="desktop" aria-pressed="false" class="px-3.5 py-2 rounded font-mono text-label-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors">Desktop Studio</button>
+          <button type="button" data-showcase-filter="android" aria-pressed="false" class="px-3.5 py-2 rounded font-mono text-label-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors">Android APK</button>
+        </div>
+      </div>
+
+      <!-- Desktop Captures Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <article data-showcase-category="desktop" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block text-left overflow-hidden bg-dark-surface-container-lowest focus-visible:outline-none" data-lightbox-src="./assets/screenshots/desktop-ingest.webp" data-lightbox-badge="WINDOWS V1.7.0" data-lightbox-title="Ingest Gateway &amp; Queue Telemetry" data-lightbox-desc="Paste Spotify, YouTube Music, Apple Music, or SoundCloud links without API keys.">
+            <img src="./assets/screenshots/desktop-ingest.webp" width="1280" height="800" loading="lazy" alt="BeatVault Windows Ingest Gateway showing multi-platform support and queue telemetry" class="w-full h-auto aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Ingest Gateway</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Multi-Platform Link &amp; Search Engine</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Switch between Spotify, YouTube Music, Apple Music, and SoundCloud with live speed telemetry.</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="desktop" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block text-left overflow-hidden bg-dark-surface-container-lowest" data-lightbox-src="./assets/screenshots/desktop-inspector.webp" data-lightbox-badge="WINDOWS V1.7.0" data-lightbox-title="Playlist &amp; Track Inspector" data-lightbox-desc="Standard 192 kbps MP3 selected by default with per-track preview and duplicate badges.">
+            <img src="./assets/screenshots/desktop-inspector.webp" width="1280" height="800" loading="lazy" alt="BeatVault Inspector view displaying parsed tracks and MP3 quality selector" class="w-full h-auto aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Track Inspector</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Selective Batch Queue &amp; Quality Target</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Filter parsed playlists, skip existing files in your folder, and launch parallel downloads.</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="desktop" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block text-left overflow-hidden bg-dark-surface-container-lowest" data-lightbox-src="./assets/screenshots/desktop-artwork.webp" data-lightbox-badge="WINDOWS V1.7.0" data-lightbox-title="Vinyl Artwork Showcase Stage" data-lightbox-desc="Rotating platter presentation, ambient artwork backdrop, and spectrum bar visualizer.">
+            <img src="./assets/screenshots/desktop-artwork.webp" width="1280" height="800" loading="lazy" alt="BeatVault Artwork Showcase view with rotating vinyl disc and audio visualizer" class="w-full h-auto aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">Artwork Mode</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Vinyl Platter &amp; Live Spectrum View</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Full-screen album showcase with animated vinyl record and keyboard-controlled transport (A).</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="desktop" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block text-left overflow-hidden bg-dark-surface-container-lowest" data-lightbox-src="./assets/screenshots/desktop-lyrics.webp" data-lightbox-badge="WINDOWS V1.7.0" data-lightbox-title="Synced Karaoke Lyrics Drawer" data-lightbox-desc="LRCLIB timestamped lines with auto-scroll lock, font sizing, and tap-to-seek navigation.">
+            <img src="./assets/screenshots/desktop-lyrics.webp" width="1280" height="800" loading="lazy" alt="BeatVault Synced Karaoke drawer showing LRCLIB timestamps and cover artwork" class="w-full h-auto aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">Karaoke Lyrics</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Tap-to-Seek .LRC Synchronized View</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Reads both ID3 USLT frames and matching .lrc files with instant click-to-seek jumping (L).</p>
+          </div>
+        </article>
+
+        <article data-showcase-category="desktop" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <button type="button" class="relative block text-left overflow-hidden bg-dark-surface-container-lowest" data-lightbox-src="./assets/screenshots/desktop-settings.webp" data-lightbox-badge="WINDOWS V1.7.0" data-lightbox-title="Persistent Studio Preferences" data-lightbox-desc="Standard 192 kbps Recommended default, LRC/artwork toggles, destination mount, and 4 accent themes.">
+            <img src="./assets/screenshots/desktop-settings.webp" width="1280" height="800" loading="lazy" alt="BeatVault Settings screen showing bitrate presets, themes, and save location" class="w-full h-auto aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+          </button>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Persistent Settings</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Bitrates, Accent Themes &amp; Paths</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Saves audio quality, LRC toggle, folder target, and theme accent cleanly to %APPDATA%/BeatVault.</p>
+          </div>
+        </article>
+
+        <!-- Android Dual-Phone Showcase Card -->
+        <article data-showcase-category="android" class="group rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+          <div class="grid grid-cols-2 gap-2 p-3 bg-dark-surface-container-lowest">
+            <button type="button" class="overflow-hidden rounded border border-dark-outline-variant/50" data-lightbox-src="./assets/screenshots/android-home.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="BeatVault Android — Ingest &amp; Player" data-lightbox-desc="Native WebView UI backed by Chaquopy Python 3.11 and MediaPlaybackService notification controls.">
+              <img src="./assets/screenshots/android-home.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android mobile home screen showing Spotify, YouTube, Apple Music, SoundCloud ingest" class="w-full h-44 object-cover object-top group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+            </button>
+            <button type="button" class="overflow-hidden rounded border border-dark-outline-variant/50" data-lightbox-src="./assets/screenshots/android-settings.webp" data-lightbox-badge="ANDROID APK V1.7.0" data-lightbox-title="BeatVault Android — Custom Phone Folder Picker" data-lightbox-desc="Pick Music/, Download/, or SD card paths via Android Storage Access Framework (SAF).">
+              <img src="./assets/screenshots/android-settings.webp" width="540" height="1169" loading="lazy" alt="BeatVault Android settings screen showing MP3 192 kbps Recommended and custom phone folder picker" class="w-full h-44 object-cover object-top group-hover:scale-[1.02] transition-transform duration-surface-enter"/>
+            </button>
+          </div>
+          <div class="p-gutter-md">
+            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Android App • android-v1.7.0</span>
+            <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Native Kotlin + SAF Folder Selection</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Chaquopy Python engine + ffmpeg-kit JNI on-device with Share-sheet links &amp; in-app APK updater.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Direct Platform Downloads Preview -->
+    <section class="py-16 bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant/60 dark:border-dark-outline-variant/60" data-reveal>
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Official Binary Releases</span>
+            <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-1">Download for your device.</h2>
+            <p id="release-sync-status" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">
+              Platform-separated GitHub Releases (v1.7.0 / android-v1.7.0)
+            </p>
+          </div>
+          <a href="./downloads.html" class="inline-flex items-center gap-1.5 font-mono text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            <span>View checksums, CLI build &amp; changelog</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <!-- Windows Desktop Card -->
+          <div class="p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">desktop_windows</span>
+                </div>
+                <div>
+                  <h3 class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface">Windows Desktop</h3>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Windows 10 / 11 (x64) • PyWebView 5 + FFmpeg</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-mono text-label-sm" data-release-text="win.tag">v1.7.0</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-release-text="win.installer.filename">BeatVault-Setup.exe</span>
+              <span>•</span>
+              <span data-release-text="win.installer.size">31.5 MB</span>
+              <span>•</span>
+              <span data-release-text="win.installer.sha256Short">SHA256 Verified</span>
+            </div>
+
+            <div class="mt-auto pt-2 flex flex-wrap items-center gap-3">
+              <a data-release-href="win.installer.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/v1.7.0/BeatVault-Setup.exe" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Installer (.exe)</span>
+              </a>
+              <a data-release-href="win.portable.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/v1.7.0/BeatVault.exe" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface text-label-lg transition-colors">
+                <span>Portable (<span data-release-text="win.portable.size">29.9 MB</span>)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Android APK Card -->
+          <div class="p-gutter-lg md:p-gutter-xl rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded bg-light-tertiary/15 dark:bg-dark-tertiary/15 text-light-tertiary dark:text-dark-tertiary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">android</span>
+                </div>
+                <div>
+                  <h3 class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface">Android Mobile App</h3>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Android 7.0+ (API 24+) • Chaquopy + SAF Folder Picker</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-tertiary/15 dark:bg-dark-tertiary/15 text-light-tertiary dark:text-dark-tertiary font-mono text-label-sm" data-release-text="android.tag">android-v1.7.0</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span data-release-text="android.apk.filename">BeatVault-v1.7.0-android-debug.apk</span>
+              <span>•</span>
+              <span>1-Tap In-App Auto-Updater</span>
+            </div>
+
+            <div class="mt-auto pt-2 flex flex-wrap items-center gap-3">
+              <a data-release-href="android.apk.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/android-v1.7.0/BeatVault-v1.7.0-android-debug.apk" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-tertiary dark:bg-dark-tertiary hover:opacity-90 text-light-on-tertiary dark:text-dark-on-tertiary text-label-lg transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+                <span>Download APK</span>
+              </a>
+              <a data-release-href="android.releasePageUrl" href="https://github.com/aadityashekhar321/BeatVault/releases/tag/android-v1.7.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface text-label-lg transition-colors">
+                <span>Release Notes</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Feature Pillars -->
+    <section class="py-16 md:py-24 max-w-7xl mx-auto px-gutter-md md:px-page-margin" data-reveal>
+      <div class="max-w-2xl mb-gutter-xl">
+        <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wider">Engineered For Offline Ownership</span>
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-1">Everything built into one local studio.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary mb-3 block" aria-hidden="true">hub</span>
+          <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mb-2">Zero-Key Multi-Platform Ingest</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Parse full Spotify playlists and albums directly from embed metadata alongside YouTube, YouTube Music, Apple Music, and SoundCloud URLs or manual queries.</p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[24px] text-light-tertiary dark:text-dark-tertiary mb-3 block" aria-hidden="true">graphic_eq</span>
+          <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mb-2">Studio FFmpeg Transcoding</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Choose 192 kbps MP3 (Recommended default), 128 kbps compact, 320 kbps CBR, or native FLAC output with high-resolution ID3v2.3 cover art via Mutagen.</p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[24px] text-light-secondary dark:text-dark-secondary mb-3 block" aria-hidden="true">lyrics</span>
+          <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mb-2">LRCLIB Karaoke &amp; .LRC Files</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Fetches synchronized lyrics written both inside ID3 USLT frames and optional .lrc files so any player—desktop or mobile—stays synced line by line.</p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary mb-3 block" aria-hidden="true">shield</span>
+          <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mb-2">Duplicate-Aware Destination Scan</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Fuzzy filename and ID3 inspection across your selected Music folder catches already-downloaded tracks automatically before queuing transfers.</p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[24px] text-light-tertiary dark:text-dark-tertiary mb-3 block" aria-hidden="true">pause_circle</span>
+          <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mb-2">Parallel Queue Control (1x–4x)</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pause, resume, retry, or cancel individual active downloads mid-stream cleanly without orphan temp files left behind on disk.</p>
+        </div>
+
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[24px] text-sunset-amber mb-3 block" aria-hidden="true">system_update</span>
+          <h3 class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface mb-2">In-App Release Auto-Updater</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Both Windows and Android check platform-specific GitHub release tags and download new builds directly—zero manual release hunting required.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Run From Source + Authentic Keyboard Shortcuts -->
+    <section class="py-16 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60" data-reveal>
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-6">
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Open Source Quickstart</span>
+          <h2 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1 mb-4">Run directly from Python source.</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Windows PowerShell</span>
+              <button type="button" data-copy-target="#home-cli-snippet" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors">
+                <span class="material-symbols-outlined text-[16px]" data-copy-icon aria-hidden="true">content_copy</span>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <pre id="home-cli-snippet" class="p-4 overflow-x-auto font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed">git clone https://github.com/aadityashekhar321/BeatVault.git
+cd BeatVault
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py</pre>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wider">Desktop Productivity</span>
+          <h2 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1 mb-4">Keyboard-first studio shortcuts.</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <th class="px-4 py-2.5">Key</th>
+                  <th class="px-4 py-2.5">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant/50 dark:divide-dark-outline-variant/50 text-body-md">
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-label-sm text-light-primary dark:text-dark-primary">Space</td>
+                  <td class="px-4 py-2.5">Play / Pause current audio</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-label-sm text-light-primary dark:text-dark-primary">→ / ←</td>
+                  <td class="px-4 py-2.5">Seek forward or backward 5 seconds</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-label-sm text-light-primary dark:text-dark-primary">L / A</td>
+                  <td class="px-4 py-2.5">Toggle Synced Karaoke (L) or Artwork Stage (A)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-label-sm text-light-primary dark:text-dark-primary">M</td>
+                  <td class="px-4 py-2.5">Mute / Unmute output volume</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-mono text-label-sm text-light-primary dark:text-dark-primary">Ctrl+F / Ctrl+K</td>
+                  <td class="px-4 py-2.5">Focus URL / Library / Global Search input</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Screenshot Preview Lightbox Dialog -->
+  <dialog id="screenshot-dialog" class="bv-dialog m-auto max-w-5xl w-[calc(100%-24px)] rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-0 text-light-on-surface dark:text-dark-on-surface shadow-2xl">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="lightbox-badge" class="px-2 py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-mono text-label-sm shrink-0">PREVIEW</span>
+        <span id="lightbox-title" class="font-display text-title-md truncate">Screenshot Preview</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="lightbox-prev" type="button" class="w-9 h-9 rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-center" aria-label="Previous screenshot">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="lightbox-next" type="button" class="w-9 h-9 rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-center" aria-label="Next screenshot">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+        </button>
+        <button id="lightbox-close" type="button" class="w-9 h-9 rounded hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-center justify-center" aria-label="Close preview dialog">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+    <div class="p-4 bg-dark-surface-container-lowest flex items-center justify-center">
+      <img id="lightbox-img" src="./assets/screenshots/desktop-ingest.webp" alt="BeatVault screenshot enlargement" class="max-h-[72vh] w-auto object-contain rounded"/>
+    </div>
+    <div class="px-4 py-3 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <p id="lightbox-desc" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background py-12">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-8 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2 mb-3">
+            <img src="./assets/images/logo-mark.webp" width="28" height="28" alt="BeatVault logo" class="w-7 h-7 rounded"/>
+            <span class="font-display text-title-lg">BeatVault</span>
+          </div>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-sm">
+            Intended strictly for personal archival using publicly available metadata and audio streams without bypassing DRM. MIT Licensed © 2026 Aaditya Shekhar.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+          <div>
+            <div class="font-mono text-label-sm uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface mb-3">Product</div>
+            <ul class="flex flex-col gap-2 text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li><a href="./index.html" class="hover:text-light-primary dark:hover:text-dark-primary">Overview</a></li>
+              <li><a href="./features.html" class="hover:text-light-primary dark:hover:text-dark-primary">Features</a></li>
+              <li><a href="./downloads.html" class="hover:text-light-primary dark:hover:text-dark-primary">Downloads</a></li>
+              <li><a href="./docs.html" class="hover:text-light-primary dark:hover:text-dark-primary">Docs &amp; Stack</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-mono text-label-sm uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface mb-3">Releases</div>
+            <ul class="flex flex-col gap-2 text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li><a data-release-href="win.releasePageUrl" href="https://github.com/aadityashekhar321/BeatVault/releases/tag/v1.7.0" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Windows (v*)</a></li>
+              <li><a data-release-href="android.releasePageUrl" href="https://github.com/aadityashekhar321/BeatVault/releases/tag/android-v1.7.0" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Android (android-v*)</a></li>
+              <li><a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">All GitHub Releases</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-mono text-label-sm uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface mb-3">Project</div>
+            <ul class="flex flex-col gap-2 text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li><a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">GitHub Source</a></li>
+              <li><a href="https://github.com/aadityashekhar321/BeatVault/issues" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Report Issue</a></li>
+              <li><a href="https://github.com/aadityashekhar321/BeatVault/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">MIT License</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span>Obsidian Sonic Studio • Python, PyWebView, FFmpeg &amp; Chaquopy</span>
+        <a href="#main-content" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span>Back to top</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

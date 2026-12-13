@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="cyBg" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#113652"/>
+      <stop offset="55%" stop-color="#0E1721"/>
+      <stop offset="100%" stop-color="#0C0E13"/>
+    </radialGradient>
+    <radialGradient id="cyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#93CCFF" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#93CCFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="36" fill="url(#cyBg)"/>
+  <circle cx="256" cy="256" r="210" fill="url(#cyGlow)"/>
+  <circle cx="256" cy="256" r="184" stroke="#93CCFF" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="256" cy="256" r="154" stroke="#93CCFF" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <circle cx="256" cy="256" r="124" stroke="#93CCFF" stroke-opacity="0.32" stroke-width="2"/>
+  <circle cx="256" cy="256" r="92" stroke="#93CCFF" stroke-opacity="0.45" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="64" fill="#111318" stroke="#93CCFF" stroke-width="3"/>
+  <g stroke="#93CCFF" stroke-width="6" stroke-linecap="round">
+    <line x1="156" y1="226" x2="156" y2="286"/>
+    <line x1="184" y1="196" x2="184" y2="316"/>
+    <line x1="212" y1="212" x2="212" y2="300"/>
+    <line x1="300" y1="212" x2="300" y2="300"/>
+    <line x1="328" y1="196" x2="328" y2="316"/>
+    <line x1="356" y1="226" x2="356" y2="286"/>
+  </g>
+  <circle cx="256" cy="256" r="16" fill="#93CCFF"/>
+  <circle cx="256" cy="256" r="6" fill="#0C0E13"/>
+</svg>

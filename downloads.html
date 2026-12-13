@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Downloads &amp; Releases — BeatVault</title>
+  <meta name="description" content="Download BeatVault v1.7.0 for Windows Desktop (.exe installer &amp; portable) and Android APK (android-v1.7.0), verify SHA256 checksums, or build from Python/Gradle source."/>
+  <link rel="icon" href="./assets/images/favicon.ico" sizes="any"/>
+  <link rel="apple-touch-icon" href="./assets/images/logo-192.png"/>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bv-site-theme');
+        if (saved === 'light') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..600,0..1,0"/>
+  <link rel="stylesheet" href="./src/styles/main.css"/>
+  <script type="module" src="./src/scripts/main.js"></script>
+  <script type="module" src="./src/scripts/downloads.js"></script>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-sans antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-light-primary focus:text-light-on-primary dark:focus:bg-dark-primary dark:focus:text-dark-on-primary text-label-lg">Skip to main content</a>
+
+  <header class="sticky top-0 z-40 h-16 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-md">
+      <a href="./index.html" class="flex items-center gap-gutter-sm">
+        <img src="./assets/images/logo-mark.webp" width="32" height="32" alt="BeatVault logo" class="w-8 h-8 rounded object-contain"/>
+        <span class="font-display text-title-lg tracking-tight">BeatVault</span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-release-text="win.version">v1.7.0</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="./index.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Overview</a>
+        <a href="./features.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Features</a>
+        <a href="./downloads.html" aria-current="page" class="text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Downloads</a>
+        <a href="./docs.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Docs</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors" aria-pressed="false" aria-label="Switch to light studio mode">
+          <span class="material-symbols-outlined text-[18px]" data-theme-icon aria-hidden="true">light_mode</span>
+          <span class="hidden lg:inline" data-theme-label>Light</span>
+        </button>
+        <a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+          <span>Releases</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
+        <a href="./index.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Overview</a>
+        <a href="./features.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Features</a>
+        <a href="./downloads.html" aria-current="page" class="px-3 py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-lg text-light-primary dark:text-dark-primary">Downloads</a>
+        <a href="./docs.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Release Spotlight -->
+    <section class="studio-grid border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 py-14 md:py-20">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="max-w-3xl mb-gutter-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm mb-4">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span id="release-sync-status">Checking live GitHub Releases...</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface mb-4">
+            Download BeatVault.
+          </h1>
+          <p class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Windows Desktop builds (<code class="font-mono text-mono-sm">v*</code>) and native Android APK builds (<code class="font-mono text-mono-sm">android-v*</code>) ship in separate GitHub Releases with zero external installers or telemetry bundles.
+          </p>
+        </div>
+
+        <!-- Interactive Spotlight Card -->
+        <div class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Select download platform">
+              <button type="button" data-platform="windows" aria-pressed="true" class="spot-btn inline-flex items-center gap-2 px-4 py-2 rounded border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">desktop_windows</span>
+                <span>Windows Desktop</span>
+              </button>
+              <button type="button" data-platform="android" aria-pressed="false" class="spot-btn inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+                <span>Android (.apk)</span>
+              </button>
+            </div>
+            <span id="spot-platform-pill" class="px-3 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm text-light-primary dark:text-dark-primary">TAG: V1.7.0</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-8">
+              <div id="spot-meta" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary mb-2">Windows 10 / 11 (x64) • v1.7.0 • 31.5 MB</div>
+              <h2 id="spot-title" class="font-display text-headline-md md:text-headline-lg mb-3 break-words">BeatVault-Setup.exe</h2>
+              <p id="spot-desc" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-4 max-w-2xl">
+                Native PyWebView 5 + Edge WebView2 desktop studio featuring FFmpeg transcoding, LRCLIB synced lyrics, Windows tray controls, global media keys, and automatic update notifications.
+              </p>
+              <div id="spot-specs" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Installer (31.5 MB) &amp; Portable (29.9 MB) • SHA256 verified
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <a id="spot-cta" href="https://github.com/aadityashekhar321/BeatVault/releases/download/v1.7.0/BeatVault-Setup.exe" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span id="spot-cta-label">Download BeatVault-Setup.exe</span>
+              </a>
+              <a id="spot-notes" href="https://github.com/aadityashekhar321/BeatVault/releases/tag/v1.7.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-label-lg transition-colors">
+                <span>View GitHub Release Page</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Verified Binary Packages + SHA256 Checksums -->
+    <section class="py-16 max-w-7xl mx-auto px-gutter-md md:px-page-margin" data-reveal>
+      <div class="mb-gutter-xl">
+        <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Direct Package Matrix</span>
+        <h2 class="font-display text-headline-lg-mobile md:text-headline-lg mt-1">All Windows &amp; Android artifacts.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- Windows Installer -->
+        <article class="p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">RECOMMENDED WIN</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-release-text="win.installer.size">31.5 MB</span>
+          </div>
+          <h3 class="font-display text-title-lg" data-release-text="win.installer.filename">BeatVault-Setup.exe</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Inno Setup installer adding Start Menu integration, uninstall entry, and persistent <code class="font-mono text-mono-sm">%APPDATA%\BeatVault</code> settings storage.
+          </p>
+          <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/70 dark:border-dark-outline-variant/70 font-mono text-[11px] break-all text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            SHA256: 4ace33dadc326e72d879e85f5c7ef99ca6f23f5b18474a3103fd6052ce96108e
+          </div>
+          <div class="mt-auto pt-2 flex flex-wrap gap-2">
+            <a data-release-href="win.installer.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/v1.7.0/BeatVault-Setup.exe" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Download Setup</span>
+            </a>
+            <button type="button" data-copy-text="4ace33dadc326e72d879e85f5c7ef99ca6f23f5b18474a3103fd6052ce96108e" class="px-3 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm hover:border-light-primary dark:hover:border-dark-primary">
+              Copy SHA
+            </button>
+          </div>
+        </article>
+
+        <!-- Windows Portable -->
+        <article class="p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">PORTABLE WIN</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-release-text="win.portable.size">29.9 MB</span>
+          </div>
+          <h3 class="font-display text-title-lg" data-release-text="win.portable.filename">BeatVault.exe</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Single standalone PyInstaller executable for USB drives or zero-install runs—includes static-ffmpeg and Chromium WebView2 bootstrap.
+          </p>
+          <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/70 dark:border-dark-outline-variant/70 font-mono text-[11px] break-all text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            SHA256: 84bbb9b7833a71e344acec780d4b56f4a4dde23dbc86c1b47e69f40030777766
+          </div>
+          <div class="mt-auto pt-2 flex flex-wrap gap-2">
+            <a data-release-href="win.portable.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/v1.7.0/BeatVault.exe" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest hover:border-light-primary dark:hover:border-dark-primary text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Download Portable</span>
+            </a>
+            <button type="button" data-copy-text="84bbb9b7833a71e344acec780d4b56f4a4dde23dbc86c1b47e69f40030777766" class="px-3 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm hover:border-light-primary dark:hover:border-dark-primary">
+              Copy SHA
+            </button>
+          </div>
+        </article>
+
+        <!-- Android APK -->
+        <article class="p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">ANDROID APK</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-release-text="android.tag">android-v1.7.0</span>
+          </div>
+          <h3 class="font-display text-title-lg break-all" data-release-text="android.apk.filename">BeatVault-v1.7.0-android-debug.apk</h3>
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Targets Android 7.0+ (API 24–35) with <code class="font-mono text-mono-sm">arm64-v8a</code>, <code class="font-mono text-mono-sm">armeabi-v7a</code>, and <code class="font-mono text-mono-sm">x86_64</code> ABIs plus built-in 1-tap update notifications.
+          </p>
+          <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/70 dark:border-dark-outline-variant/70 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Allow "Install unknown apps" once; future releases download &amp; install directly inside Settings / popup.
+          </div>
+          <div class="mt-auto pt-2 flex flex-wrap gap-2">
+            <a data-release-href="android.apk.url" href="https://github.com/aadityashekhar321/BeatVault/releases/download/android-v1.7.0/BeatVault-v1.7.0-android-debug.apk" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">android</span>
+              <span>Download APK</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Run or Build from Source CLI + Live GitHub Releases Feed -->
+    <section class="py-16 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60" data-reveal>
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Source CLI Box -->
+        <div class="lg:col-span-6">
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Developer Setup</span>
+          <h2 class="font-display text-headline-md mt-1 mb-4">Run or compile from source.</h2>
+
+          <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div class="px-3 py-2 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <div role="tablist" aria-label="Build target commands" class="flex flex-wrap gap-1">
+                <button type="button" role="tab" aria-selected="true" data-os="windows" class="cli-tab px-3 py-1 rounded-sm font-mono text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Windows Source</button>
+                <button type="button" role="tab" aria-selected="false" data-os="browser" class="cli-tab px-3 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Browser + Tests</button>
+                <button type="button" role="tab" aria-selected="false" data-os="android" class="cli-tab px-3 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Android APK</button>
+              </div>
+              <button id="cli-copy-btn" type="button" data-copy-target="#cli-code" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm">
+                <span class="material-symbols-outlined text-[15px]" data-copy-icon aria-hidden="true">content_copy</span>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <pre id="cli-code" class="p-4 overflow-x-auto font-mono text-mono-sm leading-relaxed">git clone https://github.com/aadityashekhar321/BeatVault.git
+cd BeatVault
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py</pre>
+          </div>
+        </div>
+
+        <!-- Release History & Live GitHub Feed -->
+        <div class="lg:col-span-6">
+          <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary uppercase tracking-wider">Recent GitHub Releases</span>
+          <h2 class="font-display text-headline-md mt-1 mb-4">Platform-separated changelog.</h2>
+
+          <div id="live-github-releases" class="grid grid-cols-1 gap-3">
+            <article class="p-4 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-mono text-label-sm">v1.7.0</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Windows Desktop</span>
+              </div>
+              <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                186 total passing checks, Artwork Showcase vinyl visualizer, persistent user settings in %APPDATA%, and platform-separated updater.
+              </p>
+            </article>
+            <article class="p-4 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary/15 dark:bg-dark-tertiary/15 text-light-tertiary dark:text-dark-tertiary font-mono text-label-sm">android-v1.7.0</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Android APK</span>
+              </div>
+              <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Custom SAF phone folder picker, MediaPlaybackService lock-screen controls, ffmpeg-kit JNI, and in-app 1-tap APK auto-updater popup.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background py-10">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span>BeatVault • MIT License © 2026 Aaditya Shekhar</span>
+      <div class="flex flex-wrap gap-5">
+        <a href="./index.html" class="hover:text-light-primary dark:hover:text-dark-primary">Overview</a>
+        <a href="./features.html" class="hover:text-light-primary dark:hover:text-dark-primary">Features</a>
+        <a href="./docs.html" class="hover:text-light-primary dark:hover:text-dark-primary">Docs</a>
+        <a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
