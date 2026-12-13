@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (spotNotes) spotNotes.href = win.releasePageUrl;
     } else {
       if (spotPlatformPill) spotPlatformPill.textContent = `TAG: ${and.tag.toUpperCase()}`;
-      if (spotMeta) spotMeta.textContent = `${and.platform} • v${and.version} (code ${and.versionCode || 172})`;
+      if (spotMeta) spotMeta.textContent = `${and.platform} • v${and.version} (code ${and.versionCode || 173})`;
       if (spotTitle) spotTitle.textContent = and.apk.filename;
       if (spotDesc) {
         spotDesc.textContent =
