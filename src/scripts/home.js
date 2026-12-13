@@ -1,3 +1,5 @@
+import { animateSwap, prefersReducedMotion } from './main.js';
+
 export const CONSOLE_TRACKS = [
   {
     title: 'Midnight Telemetry',
@@ -119,8 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const isVinyl = target === 'vinyl';
     if (tabVinyl) tabVinyl.setAttribute('aria-selected', String(isVinyl));
     if (tabLyrics) tabLyrics.setAttribute('aria-selected', String(!isVinyl));
-    if (panelVinyl) panelVinyl.hidden = !isVinyl;
-    if (panelLyrics) panelLyrics.hidden = isVinyl;
+    if (panelVinyl) {
+      panelVinyl.hidden = !isVinyl;
+      if (isVinyl) animateSwap(panelVinyl, { duration: 220, y: 6 });
+    }
+    if (panelLyrics) {
+      panelLyrics.hidden = isVinyl;
+      if (!isVinyl) animateSwap(panelLyrics, { duration: 220, y: 6 });
+    }
   }
 
   tabVinyl?.addEventListener('click', () => switchConsoleTab('vinyl'));
@@ -168,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const tr = CONSOLE_TRACKS[currentTrackIdx];
         if (curTimeEl) curTimeEl.textContent = line.time;
         if (seekFill && tr.durationSec > 0) {
-          seekFill.style.width = `${Math.min(100, Math.round((sec / tr.durationSec) * 100))}%`;
+          const ratio = Math.min(1, Math.max(0.02, sec / tr.durationSec));
+          seekFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
       });
       lyricsBody.appendChild(btn);
@@ -178,8 +187,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyThemeSelection(themeKey) {
     const info = THEME_MAP[themeKey] || THEME_MAP.sonic;
     activeThemeKey = themeKey;
-    if (vinylArt) vinylArt.src = info.cover;
-    if (themeBadgeEl) themeBadgeEl.textContent = info.name;
+    if (vinylArt) {
+      vinylArt.src = info.cover;
+      animateSwap(vinylArt, { duration: 240, y: 0, scale: 0.94 });
+    }
+    if (themeBadgeEl) {
+      themeBadgeEl.textContent = info.name;
+      animateSwap(themeBadgeEl, { duration: 180, y: 2 });
+    }
     document.querySelectorAll('[data-console-theme]').forEach((b) => {
       const selected = b.getAttribute('data-console-theme') === themeKey;
       b.setAttribute('aria-pressed', String(selected));
@@ -191,14 +206,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function loadTrack(idx) {
+  function loadTrack(idx, withMotion = true) {
     currentTrackIdx = (idx + CONSOLE_TRACKS.length) % CONSOLE_TRACKS.length;
     const tr = CONSOLE_TRACKS[currentTrackIdx];
-    if (trackTitleEl) trackTitleEl.textContent = tr.title;
+    if (trackTitleEl) {
+      trackTitleEl.textContent = tr.title;
+      if (withMotion) animateSwap(trackTitleEl, { duration: 200, y: 4 });
+    }
     if (trackMetaEl) trackMetaEl.textContent = `${tr.artist} • ${activeFormatLabel}`;
     if (curTimeEl) curTimeEl.textContent = tr.curLabel;
     if (totalTimeEl) totalTimeEl.textContent = tr.durationLabel;
-    if (seekFill) seekFill.style.width = `${tr.pct}%`;
+    if (seekFill) seekFill.style.transform = `scaleX(${(tr.pct / 100).toFixed(4)})`;
     applyThemeSelection(tr.theme);
     renderLyricsList(tr.lyrics);
   }
@@ -254,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pct = Math.max(0.02, Math.min(1, (e.clientX - rect.left) / rect.width));
     const tr = CONSOLE_TRACKS[currentTrackIdx];
     const rounded = Math.round(pct * 100);
-    if (seekFill) seekFill.style.width = `${rounded}%`;
+    if (seekFill) seekFill.style.transform = `scaleX(${pct.toFixed(4)})`;
     seekTrack.setAttribute('aria-valuenow', String(rounded));
     if (curTimeEl) curTimeEl.textContent = fmtTime(pct * tr.durationSec);
   });
@@ -265,14 +283,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const curVal = Number(seekTrack.getAttribute('aria-valuenow') || '46');
     const nextVal = Math.max(0, Math.min(100, curVal + (e.key === 'ArrowRight' ? 5 : -5)));
     const tr = CONSOLE_TRACKS[currentTrackIdx];
-    if (seekFill) seekFill.style.width = `${nextVal}%`;
+    if (seekFill) seekFill.style.transform = `scaleX(${(nextVal / 100).toFixed(4)})`;
     seekTrack.setAttribute('aria-valuenow', String(nextVal));
     if (curTimeEl) curTimeEl.textContent = fmtTime((nextVal / 100) * tr.durationSec);
   });
 
-  loadTrack(0);
+  loadTrack(0, false);
 
-  // Showcase filter tabs (Desktop / Lyrics & Settings / Android APK)
+  // Showcase filter tabs (Desktop / Android APK / All Views)
   const showcaseTabs = document.querySelectorAll('[data-showcase-filter]');
   const showcaseCards = document.querySelectorAll('[data-showcase-category]');
   showcaseTabs.forEach((tab) => {
@@ -290,11 +308,23 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('text-light-on-surface-variant', !active);
         t.classList.toggle('dark:text-dark-on-surface-variant', !active);
       });
+      let visibleIndex = 0;
       showcaseCards.forEach((card) => {
         const cat = card.getAttribute('data-showcase-category');
         const shouldHide = filter !== 'all' && cat !== filter;
         card.hidden = shouldHide;
         card.classList.toggle('hidden', shouldHide);
+        if (!shouldHide && !prefersReducedMotion() && typeof card.animate === 'function') {
+          const delay = Math.min(visibleIndex, 6) * 35;
+          card.animate(
+            [
+              { opacity: 0, transform: 'translateY(10px) scale(0.985)' },
+              { opacity: 1, transform: 'translateY(0) scale(1)' },
+            ],
+            { duration: 240, delay, fill: 'both', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
+          visibleIndex += 1;
+        }
       });
     });
   });

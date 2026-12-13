@@ -1,3 +1,5 @@
+import { animateSwap } from './main.js';
+
 const LAYER_DATA = {
   core: {
     pill: 'core',
@@ -121,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (layerBridge) layerBridge.textContent = data.bridge;
       if (layerOutput) layerOutput.textContent = data.output;
       if (layerDesc) layerDesc.textContent = data.desc;
+      animateSwap(document.getElementById('layer-detail-card'), { duration: 220, y: 6 });
     });
   });
 
@@ -150,7 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       if (apiMethod) apiMethod.textContent = ep.method;
-      if (apiJson) apiJson.textContent = ep.json;
+      if (apiJson) {
+        apiJson.textContent = ep.json;
+        animateSwap(apiJson, { duration: 180, y: 4 });
+      }
       if (apiM1) apiM1.textContent = ep.m1;
       if (apiM2) apiM2.textContent = ep.m2;
       if (apiM3) apiM3.textContent = ep.m3;
@@ -163,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
   pingBtn?.addEventListener('click', () => {
     if (!pingLabel) return;
     pingLabel.textContent = '200 OK • 4ms';
+    animateSwap(pingBtn, { duration: 180, y: 0, scale: 0.96 });
     setTimeout(() => {
       pingLabel.textContent = 'Simulate Ping';
     }, 1800);
@@ -189,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rect = docsSeekTrack.getBoundingClientRect();
     if (!rect.width) return;
     const pct = Math.max(0.02, Math.min(1, (e.clientX - rect.left) / rect.width));
-    if (docsSeekFill) docsSeekFill.style.width = `${Math.round(pct * 100)}%`;
+    if (docsSeekFill) docsSeekFill.style.transform = `scaleX(${pct.toFixed(4)})`;
     const sec = Math.round(pct * totalSec);
     if (docsTimeCur) {
       docsTimeCur.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;

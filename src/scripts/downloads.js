@@ -1,4 +1,5 @@
 import { GITHUB_CONFIG, RELEASES_FALLBACK, formatBytes } from '../config/releases.js';
+import { animateSwap } from './main.js';
 
 const CLI_SNIPPETS = {
   windows: `git clone https://github.com/aadityashekhar321/BeatVault.git
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   let activePlatform = 'windows';
 
-  function renderSpotlight(platform) {
+  function renderSpotlight(platform, withMotion = false) {
     activePlatform = platform;
     const isAndroid = platform === 'android';
     const win = currentReleases.windows;
@@ -89,10 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (spotCtaLabel) spotCtaLabel.textContent = `Download ${and.apk.filename}`;
       if (spotNotes) spotNotes.href = and.releasePageUrl;
     }
+
+    if (withMotion) {
+      animateSwap(document.getElementById('spotlight-content-grid'), { duration: 220, y: 6 });
+    }
   }
 
   spotBtns.forEach((btn) => {
-    btn.addEventListener('click', () => renderSpotlight(btn.getAttribute('data-platform') || 'windows'));
+    btn.addEventListener('click', () => renderSpotlight(btn.getAttribute('data-platform') || 'windows', true));
   });
 
   // 2. Source CLI Tabs
@@ -117,7 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('dark:text-dark-on-surface-variant', !selected);
       });
 
-      if (cliCode) cliCode.textContent = snippet;
+      if (cliCode) {
+        cliCode.textContent = snippet;
+        animateSwap(cliCode, { duration: 180, y: 4 });
+      }
       if (cliCopyBtn) cliCopyBtn.setAttribute('data-copy-text', snippet);
     });
   });

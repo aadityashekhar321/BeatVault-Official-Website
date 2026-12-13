@@ -4,6 +4,54 @@ const THEME_KEY = 'bv-site-theme';
 const RELEASE_CACHE_KEY = 'bv-live-releases-v1';
 const RELEASE_CACHE_TTL_MS = 5 * 60 * 1000;
 
+let supportsDisplayTransitionCache;
+
+export function prefersReducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function canTransitionDisplay() {
+  if (supportsDisplayTransitionCache !== undefined) return supportsDisplayTransitionCache;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    supportsDisplayTransitionCache = false;
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransitionCache = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransitionCache;
+}
+
+export function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay();
+}
+
+export async function waitForAnimations(el, timeoutMs = 450) {
+  if (!el || typeof el.getAnimations !== 'function') return;
+  const anims = el.getAnimations({ subtree: true });
+  if (!anims.length) return;
+  await Promise.race([
+    Promise.allSettled(anims.map((a) => a.finished)),
+    new Promise((r) => setTimeout(r, timeoutMs)),
+  ]);
+}
+
+export function animateSwap(el, options = {}) {
+  if (!el || prefersReducedMotion() || typeof el.animate !== 'function') return;
+  const { duration = 220, y = 6, scale = 1 } = options;
+  el.animate(
+    [
+      { opacity: 0.25, transform: `translateY(${y}px) scale(${scale})` },
+      { opacity: 1, transform: 'translateY(0) scale(1)' },
+    ],
+    { duration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+  );
+}
+
 export function getSavedTheme() {
   try {
     const val = localStorage.getItem(THEME_KEY);
@@ -38,6 +86,16 @@ function initThemeToggle() {
     btn.addEventListener('click', () => {
       const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
       applyTheme(next);
+      const icon = btn.querySelector('[data-theme-icon]');
+      if (icon && !prefersReducedMotion() && typeof icon.animate === 'function') {
+        icon.animate(
+          [
+            { transform: 'rotate(-75deg) scale(0.8)', opacity: 0.5 },
+            { transform: 'rotate(0deg) scale(1)', opacity: 1 },
+          ],
+          { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
     });
   });
 }
@@ -47,22 +105,34 @@ function initMobileNav() {
   const mobileMenu = document.getElementById('mobile-menu');
   if (!menuBtn || !mobileMenu) return;
 
-  const setOpen = (open) => {
+  const setOpen = async (open) => {
+    const icon = menuBtn.querySelector('.material-symbols-outlined');
     if (open) {
-      mobileMenu.removeAttribute('hidden');
+      mobileMenu.removeAttribute('data-closing');
+      mobileMenu.hidden = false;
       menuBtn.setAttribute('aria-expanded', 'true');
-      const icon = menuBtn.querySelector('.material-symbols-outlined');
       if (icon) icon.textContent = 'close';
-    } else {
-      mobileMenu.setAttribute('hidden', '');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      const icon = menuBtn.querySelector('.material-symbols-outlined');
-      if (icon) icon.textContent = 'menu';
+      return;
+    }
+
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (icon) icon.textContent = 'menu';
+
+    if (canTransitionDisplay() || prefersReducedMotion()) {
+      mobileMenu.hidden = true;
+      return;
+    }
+
+    mobileMenu.setAttribute('data-closing', '');
+    await waitForAnimations(mobileMenu, 300);
+    if (mobileMenu.hasAttribute('data-closing')) {
+      mobileMenu.removeAttribute('data-closing');
+      mobileMenu.hidden = true;
     }
   };
 
   menuBtn.addEventListener('click', () => {
-    const isClosed = mobileMenu.hasAttribute('hidden');
+    const isClosed = mobileMenu.hasAttribute('hidden') || mobileMenu.hasAttribute('data-closing');
     setOpen(isClosed);
   });
 
@@ -115,6 +185,7 @@ function initCopyButtons() {
         btn.textContent = 'Copied!';
       }
       if (iconEl) iconEl.textContent = 'check';
+      animateSwap(btn, { duration: 180, y: 0, scale: 0.96 });
 
       setTimeout(() => {
         if (labelEl) {
@@ -129,11 +200,17 @@ function initCopyButtons() {
 }
 
 function initReveal() {
+  // Index staggered card children within each group (capped so late cards stay snappy)
+  document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+    Array.from(group.children).forEach((child, idx) => {
+      child.style.setProperty('--bv-i', String(Math.min(idx, 5)));
+    });
+  });
+
   const nodes = document.querySelectorAll('[data-reveal]');
   if (!nodes.length) return;
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || typeof IntersectionObserver !== 'function') {
+  if (prefersReducedMotion() || typeof IntersectionObserver !== 'function') {
     nodes.forEach((n) => n.setAttribute('data-reveal', 'visible'));
     return;
   }
@@ -182,7 +259,19 @@ function initLightbox() {
   const triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
   let activeIdx = 0;
 
-  const showAt = (idx) => {
+  const closeTopLayer = async () => {
+    if (!dialog.open) return;
+    if (!supportsTopLayerExit() && !prefersReducedMotion()) {
+      dialog.setAttribute('data-closing', '');
+      await waitForAnimations(dialog, 320);
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  };
+
+  const showAt = (idx, direction = 0) => {
     if (!triggers.length) return;
     activeIdx = (idx + triggers.length) % triggers.length;
     const item = triggers[activeIdx];
@@ -194,6 +283,15 @@ function initLightbox() {
     if (imgEl && src) {
       imgEl.src = src;
       imgEl.alt = title || 'BeatVault preview screenshot';
+      if (direction !== 0 && !prefersReducedMotion() && typeof imgEl.animate === 'function') {
+        imgEl.animate(
+          [
+            { opacity: 0.2, transform: `translateX(${direction * 14}px)` },
+            { opacity: 1, transform: 'translateX(0)' },
+          ],
+          { duration: 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
     }
     if (titleEl) titleEl.textContent = title;
     if (descEl) descEl.textContent = desc;
@@ -202,7 +300,8 @@ function initLightbox() {
 
   triggers.forEach((el, idx) => {
     el.addEventListener('click', () => {
-      showAt(idx);
+      dialog.removeAttribute('data-closing');
+      showAt(idx, 0);
       if (typeof dialog.showModal === 'function') {
         dialog.showModal();
       } else {
@@ -211,19 +310,28 @@ function initLightbox() {
     });
   });
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-    });
-  }
-  if (prevBtn) prevBtn.addEventListener('click', () => showAt(activeIdx - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => showAt(activeIdx + 1));
+  closeBtn?.addEventListener('click', closeTopLayer);
+  prevBtn?.addEventListener('click', () => showAt(activeIdx - 1, -1));
+  nextBtn?.addEventListener('click', () => showAt(activeIdx + 1, 1));
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeTopLayer();
+  });
 
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
+      closeTopLayer();
+    }
+  });
+
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      showAt(activeIdx - 1, -1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      showAt(activeIdx + 1, 1);
     }
   });
 }

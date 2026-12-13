@@ -1,3 +1,5 @@
+import { animateSwap } from './main.js';
+
 const PIPELINE_STAGES = {
   extract: {
     module: 'platform_service.py + spotify_service.py',
@@ -113,20 +115,36 @@ document.addEventListener('DOMContentLoaded', () => {
       if (stageEls.input) stageEls.input.textContent = data.input;
       if (stageEls.engine) stageEls.engine.textContent = data.engine;
       if (stageEls.output) stageEls.output.textContent = data.output;
+      animateSwap(document.getElementById('stage-detail-card'), { duration: 220, y: 6 });
     });
   });
 
-  // 2. Studio Theme Vinyl Preview
+  // 2. Studio Theme Vinyl Preview + Accessible Pause Toggle
   const fThemeBtns = document.querySelectorAll('.f-theme-btn');
   const fThemeArt = document.getElementById('feature-theme-art');
   const fThemeName = document.getElementById('feature-theme-name');
+  const fVinylToggle = document.getElementById('feature-vinyl-toggle');
+  let featureSpinning = true;
+
+  fVinylToggle?.addEventListener('click', () => {
+    featureSpinning = !featureSpinning;
+    fThemeArt?.classList.toggle('vinyl-paused', !featureSpinning);
+    fVinylToggle.textContent = featureSpinning ? 'Pause disc' : 'Spin disc';
+  });
+
   fThemeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.getAttribute('data-f-theme');
       const theme = ACCENT_THEMES[k];
       if (!theme) return;
-      if (fThemeArt) fThemeArt.src = theme.cover;
-      if (fThemeName) fThemeName.textContent = theme.name;
+      if (fThemeArt) {
+        fThemeArt.src = theme.cover;
+        animateSwap(fThemeArt, { duration: 220, y: 0, scale: 0.94 });
+      }
+      if (fThemeName) {
+        fThemeName.textContent = theme.name;
+        animateSwap(fThemeName, { duration: 180, y: 2 });
+      }
       fThemeBtns.forEach((b) => {
         const active = b === btn;
         b.setAttribute('aria-pressed', String(active));
@@ -183,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rect = miniSeekTrack.getBoundingClientRect();
     if (!rect.width) return;
     const pct = Math.max(0.04, Math.min(1, (e.clientX - rect.left) / rect.width));
-    if (miniSeekFill) miniSeekFill.style.width = `${Math.round(pct * 100)}%`;
+    if (miniSeekFill) miniSeekFill.style.transform = `scaleX(${pct.toFixed(4)})`;
     const sec = Math.round(pct * totalSec);
     if (miniTimeCur) {
       miniTimeCur.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
@@ -194,12 +212,19 @@ document.addEventListener('DOMContentLoaded', () => {
     trackIdx = (nextIdx + MINI_TRACKS.length) % MINI_TRACKS.length;
     const tr = MINI_TRACKS[trackIdx];
     totalSec = tr.sec;
-    if (miniTrackArt) miniTrackArt.src = tr.cover;
-    if (miniTrackTitle) miniTrackTitle.textContent = tr.title;
+    const ratio = parseFloat(tr.pct) / 100 || 0.46;
+    if (miniTrackArt) {
+      miniTrackArt.src = tr.cover;
+      animateSwap(miniTrackArt, { duration: 200, y: 0, scale: 0.94 });
+    }
+    if (miniTrackTitle) {
+      miniTrackTitle.textContent = tr.title;
+      animateSwap(miniTrackTitle, { duration: 180, y: 4 });
+    }
     if (miniTrackMeta) miniTrackMeta.textContent = tr.meta;
     if (miniTimeTotal) miniTimeTotal.textContent = tr.total;
     if (miniTimeCur) miniTimeCur.textContent = tr.cur;
-    if (miniSeekFill) miniSeekFill.style.width = tr.pct;
+    if (miniSeekFill) miniSeekFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
   document.getElementById('mini-prev-btn')?.addEventListener('click', () => loadMiniTrack(trackIdx - 1));

@@ -29,25 +29,25 @@
 
   <header class="sticky top-0 z-40 h-16 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-md">
-      <a href="./index.html" class="flex items-center gap-gutter-sm">
+      <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
         <img src="./assets/images/logo-mark.webp" width="32" height="32" alt="BeatVault logo" class="w-8 h-8 rounded object-contain"/>
         <span class="font-display text-title-lg tracking-tight">BeatVault</span>
-        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-release-text="win.version">v1.7.0</span>
+        <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-release-text="win.version">v1.7.0</span>
       </a>
 
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-md lg:gap-gutter-lg shrink-0">
         <a href="./index.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Overview</a>
         <a href="./features.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Features</a>
         <a href="./downloads.html" aria-current="page" class="text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Downloads</a>
         <a href="./docs.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Docs</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm">
-        <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors" aria-pressed="false" aria-label="Switch to light studio mode">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" data-theme-toggle class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors" aria-pressed="false" aria-label="Switch to light studio mode">
           <span class="material-symbols-outlined text-[18px]" data-theme-icon aria-hidden="true">light_mode</span>
           <span class="hidden lg:inline" data-theme-label>Light</span>
         </button>
-        <a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors">
+        <a href="https://github.com/aadityashekhar321/BeatVault/releases" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm font-mono transition-colors">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
           <span>Releases</span>
         </a>
@@ -57,7 +57,7 @@
       </div>
     </div>
 
-    <div id="mobile-menu" hidden class="md:hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md">
+    <div id="mobile-menu" hidden class="mobile-drawer md:hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md">
       <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
         <a href="./index.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Overview</a>
         <a href="./features.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Features</a>
@@ -65,13 +65,14 @@
         <a href="./docs.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Docs</a>
       </nav>
     </div>
+    <div class="scroll-progress-line" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
     <!-- Release Spotlight -->
     <section class="studio-grid border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 py-14 md:py-20">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
-        <div class="max-w-3xl mb-gutter-xl">
+        <div class="max-w-3xl mb-gutter-xl" data-hero-stagger style="--hero-i: 0;">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm mb-4">
             <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
             <span id="release-sync-status">Checking live GitHub Releases...</span>
@@ -85,7 +86,7 @@
         </div>
 
         <!-- Interactive Spotlight Card -->
-        <div class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
+        <div data-hero-stagger style="--hero-i: 1;" class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <div class="flex flex-wrap gap-2" role="group" aria-label="Select download platform">
               <button type="button" data-platform="windows" aria-pressed="true" class="spot-btn inline-flex items-center gap-2 px-4 py-2 rounded border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg transition-colors">
@@ -100,7 +101,7 @@
             <span id="spot-platform-pill" class="px-3 py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm text-light-primary dark:text-dark-primary">TAG: V1.7.0</span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div id="spotlight-content-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
             <div class="lg:col-span-8">
               <div id="spot-meta" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary mb-2">Windows 10 / 11 (x64) • v1.7.0 • 31.5 MB</div>
               <h2 id="spot-title" class="font-display text-headline-md md:text-headline-lg mb-3 break-words">BeatVault-Setup.exe</h2>
@@ -134,9 +135,9 @@
         <h2 class="font-display text-headline-lg-mobile md:text-headline-lg mt-1">All Windows &amp; Android artifacts.</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+      <div data-reveal-group class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
         <!-- Windows Installer -->
-        <article class="p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+        <article class="bv-card-interactive p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary/60 dark:hover:border-dark-primary/60 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">RECOMMENDED WIN</span>
             <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-release-text="win.installer.size">31.5 MB</span>
@@ -160,7 +161,7 @@
         </article>
 
         <!-- Windows Portable -->
-        <article class="p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+        <article class="bv-card-interactive p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary/60 dark:hover:border-dark-secondary/60 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">PORTABLE WIN</span>
             <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-release-text="win.portable.size">29.9 MB</span>
@@ -184,7 +185,7 @@
         </article>
 
         <!-- Android APK -->
-        <article class="p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
+        <article class="bv-card-interactive p-gutter-lg rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-tertiary/60 dark:hover:border-dark-tertiary/60 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">ANDROID APK</span>
             <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-release-text="android.tag">android-v1.7.0</span>
