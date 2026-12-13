@@ -25,7 +25,7 @@ const LAYER_DATA = {
     runtime: 'JDK 17 • SDK 35 • Chaquopy 3.11 • ffmpeg-kit-audio:8.1.9',
     modules: 'MainActivity.kt, MediaPlaybackService.kt, StorageHelper.kt, mobile_server_bridge.py, android_api.py',
     bridge: '127.0.0.1 HTTP 206 Range + JavascriptInterface',
-    output: 'BeatVault-v1.7.3-android.apk (android-v*)',
+    output: 'BeatVault-v1.7.4-android.apk (android-v*)',
     desc: 'Runs the Python engine in-process via Chaquopy over a local HTTP/206 byte-range loopback server with Storage Access Framework (SAF) custom phone folders, background notification media controls, and Play-Protect-safe update alerts that hand off APK downloads to your browser.',
   },
 };
@@ -35,7 +35,7 @@ const API_ENDPOINTS = {
     method: 'GET /api/health',
     json: `{
   "ok": true,
-  "version": "1.7.3",
+  "version": "1.7.4",
   "port": 18765
 }`,
     m1: 'BeatVaultMobileServer',
