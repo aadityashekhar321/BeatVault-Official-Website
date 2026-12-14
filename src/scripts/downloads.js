@@ -12,7 +12,7 @@ python main.py`,
 cd BeatVault
 python -m venv venv
 pip install -r requirements.txt
-# Run tests + launch browser UI bridge on port 8080
+# Run 182 desktop tests + launch browser UI bridge on port 8080
 python run_tests.py
 python main.py --browser --port 8080`,
   android: `# Requires JDK 17, Android SDK 35 & Gradle 8.9 (Python 3.11 for Chaquopy)
@@ -77,7 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (spotNotes) spotNotes.href = win.releasePageUrl;
     } else {
       if (spotPlatformPill) spotPlatformPill.textContent = `TAG: ${and.tag.toUpperCase()}`;
-      if (spotMeta) spotMeta.textContent = `${and.platform} • v${and.version} (code ${and.versionCode || 173})`;
+      if (spotMeta) {
+        const codePart = and.versionCode ? ` (code ${and.versionCode})` : '';
+        spotMeta.textContent = `${and.platform} • v${and.version}${codePart}`;
+      }
       if (spotTitle) spotTitle.textContent = and.apk.filename;
       if (spotDesc) {
         spotDesc.textContent =
@@ -102,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Source CLI Tabs
   const cliTabs = document.querySelectorAll('.cli-tab');
+  const cliPanel = document.getElementById('cli-panel');
   const cliCode = document.getElementById('cli-code');
   const cliCopyBtn = document.getElementById('cli-copy-btn');
 
@@ -122,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('dark:text-dark-on-surface-variant', !selected);
       });
 
+      if (cliPanel && tab.id) cliPanel.setAttribute('aria-labelledby', tab.id);
       if (cliCode) {
         cliCode.textContent = snippet;
         animateSwap(cliCode, { duration: 180, y: 4 });
@@ -130,16 +135,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Hydrate Live Recent GitHub Releases Feed
+  // 3. Hydrate Live Recent GitHub Releases Feed (retaining release summary text)
   const liveFeedContainer = document.getElementById('live-github-releases');
   function renderLiveReleaseFeed(recent) {
     if (!liveFeedContainer || !Array.isArray(recent) || recent.length === 0) return;
 
-    liveFeedContainer.innerHTML = '';
-    recent.forEach((rel) => {
+    const cards = recent.map((rel) => {
       const card = document.createElement('article');
       card.className =
-        'p-5 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3';
+        'p-5 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3';
 
       const top = document.createElement('div');
       top.className = 'flex items-center justify-between gap-2 flex-wrap';
@@ -162,6 +166,15 @@ document.addEventListener('DOMContentLoaded', () => {
       h3.className = 'font-display text-title-md text-light-on-surface dark:text-dark-on-surface';
       h3.textContent = rel.name;
 
+      card.append(top, h3);
+
+      if (rel.summary) {
+        const desc = document.createElement('p');
+        desc.className = 'text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        desc.textContent = rel.summary;
+        card.appendChild(desc);
+      }
+
       const assetsRow = document.createElement('div');
       assetsRow.className = 'flex flex-wrap gap-2 mt-auto pt-1';
 
@@ -172,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           a.className =
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors';
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors';
           const sz = formatBytes(asset.size);
           a.textContent = sz ? `${asset.name} (${sz})` : asset.name;
           assetsRow.appendChild(a);
@@ -187,9 +200,11 @@ document.addEventListener('DOMContentLoaded', () => {
         assetsRow.appendChild(a);
       }
 
-      card.append(top, h3, assetsRow);
-      liveFeedContainer.appendChild(card);
+      card.appendChild(assetsRow);
+      return card;
     });
+
+    liveFeedContainer.replaceChildren(...cards);
   }
 
   document.addEventListener('bv:releases-ready', (e) => {

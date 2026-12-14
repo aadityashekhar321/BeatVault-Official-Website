@@ -10,7 +10,7 @@ export const GITHUB_CONFIG = {
   repo: 'BeatVault',
   repoUrl: 'https://github.com/aadityashekhar321/BeatVault',
   releasesUrl: 'https://github.com/aadityashekhar321/BeatVault/releases',
-  apiReleasesUrl: 'https://api.github.com/repos/aadityashekhar321/BeatVault/releases?per_page=15',
+  apiReleasesUrl: 'https://api.github.com/repos/aadityashekhar321/BeatVault/releases?per_page=30',
   actionsUrl: 'https://github.com/aadityashekhar321/BeatVault/actions',
   licenseUrl: 'https://github.com/aadityashekhar321/BeatVault/blob/main/LICENSE',
 };
@@ -76,20 +76,40 @@ export function normalizeSha256(digest) {
   return /^[a-f0-9]{64}$/.test(cleaned) ? cleaned : null;
 }
 
+function summarizeReleaseBody(body) {
+  if (!body || typeof body !== 'string') return '';
+  const cleaned = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[#>*`_~]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+  return cleaned.length > 180 ? `${cleaned.slice(0, 177).trimEnd()}...` : cleaned;
+}
+
 /**
  * Fetches live release metadata from GitHub Releases API (non-blocking).
  * Cleanly separates Windows releases (`v*` tags) from Android releases (`android-v*` tags).
  */
 export async function fetchLiveReleases() {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6500);
+  let fallbackController = null;
+  let fallbackTimer = null;
+  const signal =
+    typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+      ? AbortSignal.timeout(6500)
+      : (() => {
+          fallbackController = new AbortController();
+          fallbackTimer = setTimeout(() => fallbackController.abort(), 6500);
+          return fallbackController.signal;
+        })();
 
   try {
     const res = await fetch(GITHUB_CONFIG.apiReleasesUrl, {
       headers: { Accept: 'application/vnd.github+json' },
-      signal: controller.signal,
+      signal,
     });
-    clearTimeout(timer);
+    if (fallbackTimer) clearTimeout(fallbackTimer);
 
     if (!res.ok) {
       throw new Error(`GitHub API HTTP ${res.status}`);
@@ -100,7 +120,7 @@ export async function fetchLiveReleases() {
       throw new Error('Unexpected GitHub API response');
     }
 
-    const valid = releases.filter((r) => !r.draft);
+    const valid = releases.filter((r) => !r.draft && !r.prerelease);
     const winRelease = valid.find(
       (r) =>
         /^v\d+/i.test(r.tag_name || '') &&
@@ -121,6 +141,7 @@ export async function fetchLiveReleases() {
       recent: valid.slice(0, 6).map((r) => ({
         tag: r.tag_name,
         name: r.name || r.tag_name,
+        summary: summarizeReleaseBody(r.body),
         publishedAt: r.published_at || null,
         url: r.html_url || `${GITHUB_CONFIG.releasesUrl}/tag/${r.tag_name}`,
         isAndroid: /^android-/i.test(r.tag_name || ''),
@@ -152,7 +173,12 @@ export async function fetchLiveReleases() {
           label: 'Windows Setup Installer (.exe)',
           sizeLabel: formatBytes(setupAsset.size) || resolved.windows.installer.sizeLabel,
           bytes: setupAsset.size,
-          sha256: normalizeSha256(setupAsset.digest) || (setupAsset.name === RELEASES_FALLBACK.windows.installer.filename && winRelease.tag_name === RELEASES_FALLBACK.windows.tag ? RELEASES_FALLBACK.windows.installer.sha256 : null),
+          sha256:
+            normalizeSha256(setupAsset.digest) ||
+            (setupAsset.name === RELEASES_FALLBACK.windows.installer.filename &&
+            winRelease.tag_name === RELEASES_FALLBACK.windows.tag
+              ? RELEASES_FALLBACK.windows.installer.sha256
+              : null),
           url: setupAsset.browser_download_url,
         };
       }
@@ -162,7 +188,12 @@ export async function fetchLiveReleases() {
           label: 'Portable Single Executable (.exe)',
           sizeLabel: formatBytes(portableAsset.size) || resolved.windows.portable.sizeLabel,
           bytes: portableAsset.size,
-          sha256: normalizeSha256(portableAsset.digest) || (portableAsset.name === RELEASES_FALLBACK.windows.portable.filename && winRelease.tag_name === RELEASES_FALLBACK.windows.tag ? RELEASES_FALLBACK.windows.portable.sha256 : null),
+          sha256:
+            normalizeSha256(portableAsset.digest) ||
+            (portableAsset.name === RELEASES_FALLBACK.windows.portable.filename &&
+            winRelease.tag_name === RELEASES_FALLBACK.windows.tag
+              ? RELEASES_FALLBACK.windows.portable.sha256
+              : null),
           url: portableAsset.browser_download_url,
         };
       }
@@ -171,6 +202,8 @@ export async function fetchLiveReleases() {
     if (androidRelease) {
       resolved.android.tag = androidRelease.tag_name;
       resolved.android.version = androidRelease.tag_name.replace(/^android-v?/i, '');
+      resolved.android.versionCode =
+        androidRelease.tag_name === RELEASES_FALLBACK.android.tag ? RELEASES_FALLBACK.android.versionCode : null;
       resolved.android.releasePageUrl = androidRelease.html_url;
       resolved.android.publishedAt = androidRelease.published_at;
 
@@ -178,10 +211,15 @@ export async function fetchLiveReleases() {
       if (apkAsset) {
         resolved.android.apk = {
           filename: apkAsset.name,
-          label: 'Android APK (Universal)',
+          label: 'Android APK (Universal Signed)',
           sizeLabel: formatBytes(apkAsset.size) || resolved.android.apk.sizeLabel,
           bytes: apkAsset.size,
-          sha256: normalizeSha256(apkAsset.digest),
+          sha256:
+            normalizeSha256(apkAsset.digest) ||
+            (apkAsset.name === RELEASES_FALLBACK.android.apk.filename &&
+            androidRelease.tag_name === RELEASES_FALLBACK.android.tag
+              ? RELEASES_FALLBACK.android.apk.sha256
+              : null),
           url: apkAsset.browser_download_url,
         };
       }
@@ -189,7 +227,7 @@ export async function fetchLiveReleases() {
 
     return resolved;
   } catch (err) {
-    clearTimeout(timer);
+    if (fallbackTimer) clearTimeout(fallbackTimer);
     return {
       live: false,
       error: err?.message || 'Fallback release config active',

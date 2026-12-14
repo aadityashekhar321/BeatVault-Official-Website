@@ -1,13 +1,14 @@
-import { animateSwap } from './main.js';
+import { ACCENT_THEMES, ALL_RING_CLASSES, resolveThemeAccent } from '../config/themes.js';
+import { animateSwap, formatClockTime, initSeekBar, prefersReducedMotion } from './main.js';
 
 const PIPELINE_STAGES = {
   extract: {
     module: 'platform_service.py + spotify_service.py',
-    badge: '4 Platforms • Keyless Embed',
+    badge: '4 Platforms • Keyless + Pathfinder',
     title: 'Multi-Platform Metadata & Track Resolution',
-    desc: "Paste any Spotify playlist, album, or track URL—BeatVault parses Spotify's public embed metadata without developer API keys. Also resolves YouTube / YouTube Music, Apple Music, SoundCloud URLs, and direct text search queries.",
+    desc: 'Paste any Spotify playlist, album, or track URL—BeatVault parses Spotify embed metadata plus Pathfinder GraphQL pagination for complete >100-track lists without developer API keys. Also resolves YouTube / YouTube Music, Apple Music, SoundCloud URLs, and direct search queries.',
     input: 'Playlist / Album / Search',
-    engine: 'yt-dlp + Embed JSON',
+    engine: 'yt-dlp + Embed + Pathfinder',
     output: 'Normalized Track List',
   },
   workers: {
@@ -20,7 +21,7 @@ const PIPELINE_STAGES = {
     output: 'Raw Audio Streams',
   },
   ffmpeg: {
-    module: 'downloader.py + ffmpeg_bridge.py',
+    module: 'downloader.py (Windows) + ffmpeg_bridge.py (Android)',
     badge: '128k / 192k / 320k / FLAC',
     title: 'Studio-Grade FFmpeg Audio Transcoding',
     desc: 'Transcodes audio streams cleanly into 192 kbps Recommended, 128 kbps, or 320 kbps CBR MP3 (or native lossless FLAC) using static-ffmpeg on Windows and ffmpeg-kit-audio JNI (16 KB page-size compliant) on Android.',
@@ -45,8 +46,7 @@ const MINI_TRACKS = [
     meta: 'BeatVault Studio • MP3 192 kbps (Rec.)',
     cover: './assets/images/cover-sonic.svg',
     total: '03:42',
-    cur: '01:42',
-    pct: '46%',
+    curSec: 102,
     sec: 222,
   },
   {
@@ -54,8 +54,7 @@ const MINI_TRACKS = [
     meta: 'BeatVault Studio • MP3 320 kbps',
     cover: './assets/images/cover-cyan.svg',
     total: '04:14',
-    cur: '01:12',
-    pct: '28%',
+    curSec: 72,
     sec: 254,
   },
   {
@@ -63,8 +62,7 @@ const MINI_TRACKS = [
     meta: 'BeatVault Studio • FLAC Lossless',
     cover: './assets/images/cover-violet.svg',
     total: '03:18',
-    cur: '02:05',
-    pct: '63%',
+    curSec: 125,
     sec: 198,
   },
   {
@@ -72,42 +70,15 @@ const MINI_TRACKS = [
     meta: 'BeatVault Studio • Sunset Amber Preview',
     cover: './assets/images/cover-amber.svg',
     total: '03:56',
-    cur: '02:22',
-    pct: '60%',
+    curSec: 142,
     sec: 236,
   },
 ];
 
-const ACCENT_THEMES = {
-  sonic: {
-    name: 'Sonic Green',
-    cover: './assets/images/cover-sonic.svg',
-    accent: '#68DCA6',
-    ringClasses: ['ring-light-primary', 'dark:ring-dark-primary'],
-  },
-  cyan: {
-    name: 'Cyber Cyan',
-    cover: './assets/images/cover-cyan.svg',
-    accent: '#93CCFF',
-    ringClasses: ['ring-light-tertiary', 'dark:ring-dark-tertiary'],
-  },
-  violet: {
-    name: 'Velvet Violet',
-    cover: './assets/images/cover-violet.svg',
-    accent: '#CCBEFF',
-    ringClasses: ['ring-light-secondary', 'dark:ring-dark-secondary'],
-  },
-  amber: {
-    name: 'Sunset Amber',
-    cover: './assets/images/cover-amber.svg',
-    accent: '#F59E0B',
-    ringClasses: ['ring-sunset-amber'],
-  },
-};
-
 document.addEventListener('DOMContentLoaded', () => {
   // 1. 4-Stage Pipeline Tabs
   const stageTabs = document.querySelectorAll('.stage-tab');
+  const stagePanel = document.getElementById('stage-detail-card');
   const stageEls = {
     module: document.getElementById('stage-module'),
     badge: document.getElementById('stage-latency'),
@@ -137,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('dark:border-dark-outline-variant', !active);
       });
 
+      if (stagePanel && tab.id) stagePanel.setAttribute('aria-labelledby', tab.id);
       if (stageEls.module) stageEls.module.textContent = data.module;
       if (stageEls.badge) stageEls.badge.textContent = data.badge;
       if (stageEls.title) stageEls.title.textContent = data.title;
@@ -144,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (stageEls.input) stageEls.input.textContent = data.input;
       if (stageEls.engine) stageEls.engine.textContent = data.engine;
       if (stageEls.output) stageEls.output.textContent = data.output;
-      animateSwap(document.getElementById('stage-detail-card'), { duration: 220, y: 6 });
+      animateSwap(stagePanel, { duration: 220, y: 6 });
     });
   });
 
@@ -154,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const fThemeName = document.getElementById('feature-theme-name');
   const fVinylToggle = document.getElementById('feature-vinyl-toggle');
   let featureSpinning = true;
+  let activeThemeKey = 'sonic';
 
   fVinylToggle?.addEventListener('click', () => {
     featureSpinning = !featureSpinning;
@@ -161,50 +134,51 @@ document.addEventListener('DOMContentLoaded', () => {
     fVinylToggle.textContent = featureSpinning ? 'Pause disc' : 'Spin disc';
   });
 
-  const ALL_RING_CLASSES = [
-    'ring-light-primary',
-    'dark:ring-dark-primary',
-    'ring-light-tertiary',
-    'dark:ring-dark-tertiary',
-    'ring-light-secondary',
-    'dark:ring-dark-secondary',
-    'ring-sunset-amber',
-  ];
+  function applyFeatureTheme(key, withMotion = true) {
+    const theme = ACCENT_THEMES[key] || ACCENT_THEMES.sonic;
+    activeThemeKey = key;
+    const accent = resolveThemeAccent(key);
+    if (fThemeArt) {
+      fThemeArt.src = theme.cover;
+      fThemeArt.style.borderColor = accent;
+      if (withMotion) animateSwap(fThemeArt, { duration: 220, y: 0, scale: 0.94 });
+    }
+    if (fThemeName) {
+      fThemeName.textContent = theme.name;
+      if (withMotion) animateSwap(fThemeName, { duration: 180, y: 2 });
+    }
+    fThemeBtns.forEach((b) => {
+      const active = b.getAttribute('data-f-theme') === key;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('ring-2', active);
+      b.classList.toggle('ring-offset-2', active);
+      b.classList.remove(...ALL_RING_CLASSES);
+      if (active) {
+        b.classList.add(...theme.ringClasses);
+      }
+      b.classList.toggle('opacity-70', !active);
+    });
+  }
 
   fThemeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const k = btn.getAttribute('data-f-theme');
-      const theme = ACCENT_THEMES[k];
-      if (!theme) return;
-      if (fThemeArt) {
-        fThemeArt.src = theme.cover;
-        fThemeArt.style.borderColor = theme.accent;
-        animateSwap(fThemeArt, { duration: 220, y: 0, scale: 0.94 });
-      }
-      if (fThemeName) {
-        fThemeName.textContent = theme.name;
-        animateSwap(fThemeName, { duration: 180, y: 2 });
-      }
-      fThemeBtns.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-pressed', String(active));
-        b.classList.toggle('ring-2', active);
-        b.classList.toggle('ring-offset-2', active);
-        b.classList.remove(...ALL_RING_CLASSES);
-        if (active) {
-          b.classList.add(...theme.ringClasses);
-        }
-        b.classList.toggle('opacity-70', !active);
-      });
+      applyFeatureTheme(btn.getAttribute('data-f-theme') || 'sonic', true);
     });
   });
 
-  // 3. Vault Duplicate Scanner Demo
+  document.addEventListener('bv:theme-change', () => {
+    applyFeatureTheme(activeThemeKey, false);
+  });
+
+  // 3. Vault Duplicate Scanner Demo (re-entrancy guarded)
   const rescanBtn = document.getElementById('vault-rescan-btn');
   const scanLabel = document.getElementById('vault-scan-label');
   const scanNote = document.getElementById('vault-scan-note');
+  let isScanning = false;
   rescanBtn?.addEventListener('click', () => {
-    if (!scanLabel) return;
+    if (!scanLabel || isScanning) return;
+    isScanning = true;
+    rescanBtn.disabled = true;
     scanLabel.textContent = 'Scanning...';
     if (scanNote) scanNote.textContent = 'Checking Title + Artist + Duration across destination folder...';
     setTimeout(() => {
@@ -213,14 +187,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 380);
     setTimeout(() => {
       scanLabel.textContent = 'Re-scan Vault';
+      isScanning = false;
+      rescanBtn.disabled = false;
     }, 2000);
   });
 
   // 4. Mini-Player + Lyrics Interactive Demo
   let trackIdx = 0;
   let isPlaying = true;
+  let miniInView = true;
+  let curSec = MINI_TRACKS[0].curSec;
   let totalSec = MINI_TRACKS[0].sec;
 
+  const miniCard = document.getElementById('mini-player-card');
   const miniPlayBtn = document.getElementById('mini-play-btn');
   const miniPlayIcon = document.getElementById('mini-play-icon');
   const miniEqBars = document.getElementById('mini-eq-bars');
@@ -232,6 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const miniTrackMeta = document.getElementById('mini-track-meta');
   const miniTimeTotal = document.getElementById('mini-time-total');
 
+  function updateMiniProgress(sec) {
+    curSec = Math.max(0, Math.min(totalSec, sec));
+    const ratio = totalSec > 0 ? curSec / totalSec : 0;
+    if (miniSeekFill) miniSeekFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    miniSeekTrack?.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    if (miniTimeCur) miniTimeCur.textContent = formatClockTime(curSec);
+  }
+
   miniPlayBtn?.addEventListener('click', () => {
     isPlaying = !isPlaying;
     if (miniPlayIcon) miniPlayIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
@@ -239,22 +226,21 @@ document.addEventListener('DOMContentLoaded', () => {
     miniEqBars?.classList.toggle('eq-paused', !isPlaying);
   });
 
-  miniSeekTrack?.addEventListener('click', (e) => {
-    const rect = miniSeekTrack.getBoundingClientRect();
-    if (!rect.width) return;
-    const pct = Math.max(0.04, Math.min(1, (e.clientX - rect.left) / rect.width));
-    if (miniSeekFill) miniSeekFill.style.transform = `scaleX(${pct.toFixed(4)})`;
-    const sec = Math.round(pct * totalSec);
-    if (miniTimeCur) {
-      miniTimeCur.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    }
+  initSeekBar({
+    trackEl: miniSeekTrack,
+    fillEl: miniSeekFill,
+    curTimeEl: miniTimeCur,
+    getDurationSec: () => totalSec,
+    getCurrentSec: () => curSec,
+    onSeek: (sec) => {
+      curSec = sec;
+    },
   });
 
   function loadMiniTrack(nextIdx) {
     trackIdx = (nextIdx + MINI_TRACKS.length) % MINI_TRACKS.length;
     const tr = MINI_TRACKS[trackIdx];
     totalSec = tr.sec;
-    const ratio = parseFloat(tr.pct) / 100 || 0.46;
     if (miniTrackArt) {
       miniTrackArt.src = tr.cover;
       animateSwap(miniTrackArt, { duration: 200, y: 0, scale: 0.94 });
@@ -265,12 +251,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (miniTrackMeta) miniTrackMeta.textContent = tr.meta;
     if (miniTimeTotal) miniTimeTotal.textContent = tr.total;
-    if (miniTimeCur) miniTimeCur.textContent = tr.cur;
-    if (miniSeekFill) miniSeekFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    updateMiniProgress(tr.curSec);
   }
 
   document.getElementById('mini-prev-btn')?.addEventListener('click', () => loadMiniTrack(trackIdx - 1));
   document.getElementById('mini-next-btn')?.addEventListener('click', () => loadMiniTrack(trackIdx + 1));
+
+  if (miniCard && typeof IntersectionObserver === 'function') {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          miniInView = e.isIntersecting;
+        });
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(miniCard);
+  }
+
+  setInterval(() => {
+    if (!isPlaying || !miniInView || document.hidden || prefersReducedMotion()) return;
+    const nextSec = curSec + 1 >= totalSec ? 0 : curSec + 1;
+    updateMiniProgress(nextSec);
+  }, 1000);
 
   // Synced Lyric Click Highlight
   const lyricLines = document.querySelectorAll('.lyric-line');
@@ -278,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     line.addEventListener('click', () => {
       lyricLines.forEach((l) => {
         const active = l === line;
+        l.setAttribute('aria-pressed', String(active));
         l.classList.toggle('bg-light-surface-container-high', active);
         l.classList.toggle('dark:bg-dark-surface-container-high', active);
         l.classList.toggle('border-l-2', active);

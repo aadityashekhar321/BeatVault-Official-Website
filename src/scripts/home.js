@@ -1,4 +1,5 @@
-import { animateSwap, prefersReducedMotion } from './main.js';
+import { ACCENT_THEMES, ALL_RING_CLASSES, resolveThemeAccent } from '../config/themes.js';
+import { animateSwap, formatClockTime, initSeekBar, prefersReducedMotion } from './main.js';
 
 export const CONSOLE_TRACKS = [
   {
@@ -6,12 +7,9 @@ export const CONSOLE_TRACKS = [
     artist: 'Kaelen Vance • Signal Horizon',
     theme: 'sonic',
     themeName: 'Sonic Green',
-    cover: './assets/images/cover-sonic.svg',
     durationSec: 222,
     durationLabel: '03:42',
     curSec: 102,
-    curLabel: '01:42',
-    pct: 46,
     lyrics: [
       { time: '00:14', text: 'Neon hums across the console glass', active: false },
       { time: '00:19', text: 'Every transient locked to local disk', active: false },
@@ -24,12 +22,9 @@ export const CONSOLE_TRACKS = [
     artist: 'Sora Drift • Studio Vol. 4',
     theme: 'cyan',
     themeName: 'Cyber Cyan',
-    cover: './assets/images/cover-cyan.svg',
     durationSec: 254,
     durationLabel: '04:14',
     curSec: 84,
-    curLabel: '01:24',
-    pct: 33,
     lyrics: [
       { time: '00:22', text: 'Subcarrier locked at forty-four-one', active: false },
       { time: '00:48', text: 'Metadata sealed inside the frame', active: false },
@@ -42,12 +37,9 @@ export const CONSOLE_TRACKS = [
     artist: 'Nora Vale • Late Frequency',
     theme: 'violet',
     themeName: 'Velvet Violet',
-    cover: './assets/images/cover-violet.svg',
     durationSec: 198,
     durationLabel: '03:18',
     curSec: 118,
-    curLabel: '01:58',
-    pct: 60,
     lyrics: [
       { time: '00:31', text: 'Timecodes drifting across warm tape', active: false },
       { time: '01:10', text: 'Sidecar lines glow inside the drawer', active: false },
@@ -60,12 +52,9 @@ export const CONSOLE_TRACKS = [
     artist: 'Aether Pulse • Horizon Gold',
     theme: 'amber',
     themeName: 'Sunset Amber',
-    cover: './assets/images/cover-amber.svg',
     durationSec: 236,
     durationLabel: '03:56',
     curSec: 142,
-    curLabel: '02:22',
-    pct: 60,
     lyrics: [
       { time: '00:24', text: 'Amber dials warm under low light', active: false },
       { time: '01:18', text: 'ID3 artwork sealed inside every frame', active: false },
@@ -75,41 +64,8 @@ export const CONSOLE_TRACKS = [
   },
 ];
 
-const THEME_MAP = {
-  sonic: {
-    name: 'Sonic Green',
-    cover: './assets/images/cover-sonic.svg',
-    accent: '#68DCA6',
-    ringClasses: ['ring-light-primary', 'dark:ring-dark-primary'],
-  },
-  cyan: {
-    name: 'Cyber Cyan',
-    cover: './assets/images/cover-cyan.svg',
-    accent: '#93CCFF',
-    ringClasses: ['ring-light-tertiary', 'dark:ring-dark-tertiary'],
-  },
-  violet: {
-    name: 'Velvet Violet',
-    cover: './assets/images/cover-violet.svg',
-    accent: '#CCBEFF',
-    ringClasses: ['ring-light-secondary', 'dark:ring-dark-secondary'],
-  },
-  amber: {
-    name: 'Sunset Amber',
-    cover: './assets/images/cover-amber.svg',
-    accent: '#F59E0B',
-    ringClasses: ['ring-sunset-amber'],
-  },
-};
-
-function fmtTime(sec) {
-  const s = Math.max(0, Math.round(sec));
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
+  const consoleRoot = document.getElementById('studio-console-preview');
   const tabVinyl = document.getElementById('tab-vinyl');
   const tabLyrics = document.getElementById('tab-lyrics');
   const panelVinyl = document.getElementById('panel-vinyl');
@@ -136,14 +92,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalTimeEl = document.getElementById('hero-time-total');
 
   let currentTrackIdx = 0;
+  let currentSec = CONSOLE_TRACKS[0].curSec;
   let isPlaying = true;
+  let consoleInView = true;
   let activeFormatLabel = 'MP3 • 192 kbps (Rec.)';
   let activeThemeKey = 'sonic';
 
+  function syncPlayStateVisuals() {
+    if (playIcon) playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+    playBtn?.setAttribute('aria-label', isPlaying ? 'Pause preview animation' : 'Play preview animation');
+    vinylSpinner?.classList.toggle('vinyl-paused', !isPlaying);
+    eqBars?.classList.toggle('eq-paused', !isPlaying);
+  }
+
+  function updateProgressUI(sec) {
+    const tr = CONSOLE_TRACKS[currentTrackIdx];
+    currentSec = Math.max(0, Math.min(tr.durationSec, sec));
+    const ratio = tr.durationSec > 0 ? currentSec / tr.durationSec : 0;
+    if (seekFill) seekFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    seekTrack?.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    if (curTimeEl) curTimeEl.textContent = formatClockTime(currentSec);
+  }
+
   function switchConsoleTab(target) {
     const isVinyl = target === 'vinyl';
-    if (tabVinyl) tabVinyl.setAttribute('aria-selected', String(isVinyl));
-    if (tabLyrics) tabLyrics.setAttribute('aria-selected', String(!isVinyl));
+    [
+      [tabVinyl, isVinyl],
+      [tabLyrics, !isVinyl],
+    ].forEach(([tabEl, selected]) => {
+      if (!tabEl) return;
+      tabEl.setAttribute('aria-selected', String(selected));
+      tabEl.classList.toggle('bg-light-surface-container-high', selected);
+      tabEl.classList.toggle('dark:bg-dark-surface-container-high', selected);
+      tabEl.classList.toggle('text-light-primary', selected);
+      tabEl.classList.toggle('dark:text-dark-primary', selected);
+      tabEl.classList.toggle('text-light-on-surface-variant', !selected);
+      tabEl.classList.toggle('dark:text-dark-on-surface-variant', !selected);
+    });
+
     if (panelVinyl) {
       panelVinyl.hidden = !isVinyl;
       if (isVinyl) animateSwap(panelVinyl, { duration: 220, y: 6 });
@@ -159,8 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderLyricsList(lines) {
     if (!lyricsBody) return;
-    lyricsBody.innerHTML = '';
-    lines.forEach((line, idx) => {
+    const nodes = lines.map((line, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `console-lyric-line w-full text-left flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-state-change ${
@@ -196,45 +181,36 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         const parts = line.time.split(':').map(Number);
         const sec = (parts[0] || 0) * 60 + (parts[1] || 0);
-        const tr = CONSOLE_TRACKS[currentTrackIdx];
-        if (curTimeEl) curTimeEl.textContent = line.time;
-        if (seekFill && tr.durationSec > 0) {
-          const ratio = Math.min(1, Math.max(0.02, sec / tr.durationSec));
-          seekFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-        }
+        updateProgressUI(sec);
       });
-      lyricsBody.appendChild(btn);
+      return btn;
     });
+    lyricsBody.replaceChildren(...nodes);
   }
 
-  const ALL_RING_CLASSES = [
-    'ring-light-primary',
-    'dark:ring-dark-primary',
-    'ring-light-tertiary',
-    'dark:ring-dark-tertiary',
-    'ring-light-secondary',
-    'dark:ring-dark-secondary',
-    'ring-sunset-amber',
-  ];
-
-  function applyThemeSelection(themeKey) {
-    const info = THEME_MAP[themeKey] || THEME_MAP.sonic;
+  function applyThemeSelection(themeKey, withMotion = true) {
+    const info = ACCENT_THEMES[themeKey] || ACCENT_THEMES.sonic;
+    const resolvedAccent = resolveThemeAccent(themeKey);
     activeThemeKey = themeKey;
+
     if (vinylArt) {
-      vinylArt.src = info.cover;
-      vinylArt.style.borderColor = info.accent;
-      animateSwap(vinylArt, { duration: 240, y: 0, scale: 0.94 });
+      if (vinylArt.getAttribute('src') !== info.cover) {
+        vinylArt.src = info.cover;
+      }
+      vinylArt.style.borderColor = resolvedAccent;
+      if (withMotion) animateSwap(vinylArt, { duration: 240, y: 0, scale: 0.94 });
     }
     if (themeDotEl) {
-      themeDotEl.style.backgroundColor = info.accent;
+      themeDotEl.style.backgroundColor = resolvedAccent;
     }
     if (seekFill) {
-      seekFill.style.backgroundColor = info.accent;
+      seekFill.style.backgroundColor = resolvedAccent;
     }
     if (themeBadgeEl) {
       themeBadgeEl.textContent = info.name;
-      animateSwap(themeBadgeEl, { duration: 180, y: 2 });
+      if (withMotion) animateSwap(themeBadgeEl, { duration: 180, y: 2 });
     }
+
     document.querySelectorAll('[data-console-theme]').forEach((b) => {
       const selected = b.getAttribute('data-console-theme') === themeKey;
       b.setAttribute('aria-pressed', String(selected));
@@ -256,16 +232,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (withMotion) animateSwap(trackTitleEl, { duration: 200, y: 4 });
     }
     if (trackMetaEl) trackMetaEl.textContent = `${tr.artist} • ${activeFormatLabel}`;
-    if (curTimeEl) curTimeEl.textContent = tr.curLabel;
     if (totalTimeEl) totalTimeEl.textContent = tr.durationLabel;
-    if (seekFill) seekFill.style.transform = `scaleX(${(tr.pct / 100).toFixed(4)})`;
-    applyThemeSelection(tr.theme);
+    updateProgressUI(tr.curSec);
+    applyThemeSelection(tr.theme, withMotion);
     renderLyricsList(tr.lyrics);
   }
 
   document.querySelectorAll('[data-console-theme]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyThemeSelection(btn.getAttribute('data-console-theme') || 'sonic');
+      applyThemeSelection(btn.getAttribute('data-console-theme') || 'sonic', true);
     });
   });
 
@@ -299,37 +274,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   playBtn?.addEventListener('click', () => {
     isPlaying = !isPlaying;
-    if (playIcon) playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
-    playBtn.setAttribute('aria-label', isPlaying ? 'Pause preview animation' : 'Play preview animation');
-    vinylSpinner?.classList.toggle('vinyl-paused', !isPlaying);
-    eqBars?.classList.toggle('eq-paused', !isPlaying);
+    syncPlayStateVisuals();
   });
 
   prevBtn?.addEventListener('click', () => loadTrack(currentTrackIdx - 1));
   nextBtn?.addEventListener('click', () => loadTrack(currentTrackIdx + 1));
 
-  seekTrack?.addEventListener('click', (e) => {
-    const rect = seekTrack.getBoundingClientRect();
-    if (!rect.width) return;
-    const pct = Math.max(0.02, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const tr = CONSOLE_TRACKS[currentTrackIdx];
-    const rounded = Math.round(pct * 100);
-    if (seekFill) seekFill.style.transform = `scaleX(${pct.toFixed(4)})`;
-    seekTrack.setAttribute('aria-valuenow', String(rounded));
-    if (curTimeEl) curTimeEl.textContent = fmtTime(pct * tr.durationSec);
+  initSeekBar({
+    trackEl: seekTrack,
+    fillEl: seekFill,
+    curTimeEl,
+    getDurationSec: () => CONSOLE_TRACKS[currentTrackIdx].durationSec,
+    getCurrentSec: () => currentSec,
+    onSeek: (sec) => {
+      currentSec = sec;
+    },
   });
 
-  seekTrack?.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const curVal = Number(seekTrack.getAttribute('aria-valuenow') || '46');
-    const nextVal = Math.max(0, Math.min(100, curVal + (e.key === 'ArrowRight' ? 5 : -5)));
+  if (consoleRoot && typeof IntersectionObserver === 'function') {
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          consoleInView = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.05 }
+    );
+    viewObserver.observe(consoleRoot);
+  }
+
+  setInterval(() => {
+    if (!isPlaying || !consoleInView || document.hidden || prefersReducedMotion()) return;
     const tr = CONSOLE_TRACKS[currentTrackIdx];
-    if (seekFill) seekFill.style.transform = `scaleX(${(nextVal / 100).toFixed(4)})`;
-    seekTrack.setAttribute('aria-valuenow', String(nextVal));
-    if (curTimeEl) curTimeEl.textContent = fmtTime((nextVal / 100) * tr.durationSec);
+    const nextSec = currentSec + 1 >= tr.durationSec ? 0 : currentSec + 1;
+    updateProgressUI(nextSec);
+  }, 1000);
+
+  document.addEventListener('bv:theme-change', () => {
+    applyThemeSelection(activeThemeKey, false);
   });
 
+  syncPlayStateVisuals();
   loadTrack(0, false);
 
   // Showcase filter tabs (Desktop / Android APK / All Views)
@@ -357,13 +342,14 @@ document.addEventListener('DOMContentLoaded', () => {
         card.hidden = shouldHide;
         card.classList.toggle('hidden', shouldHide);
         if (!shouldHide && !prefersReducedMotion() && typeof card.animate === 'function') {
+          card.getAnimations().forEach((a) => a.cancel());
           const delay = Math.min(visibleIndex, 6) * 35;
           card.animate(
             [
               { opacity: 0, transform: 'translateY(10px) scale(0.985)' },
               { opacity: 1, transform: 'translateY(0) scale(1)' },
             ],
-            { duration: 240, delay, fill: 'both', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+            { duration: 240, delay, fill: 'backwards', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
           );
           visibleIndex += 1;
         }

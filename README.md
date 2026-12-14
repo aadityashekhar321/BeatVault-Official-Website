@@ -33,11 +33,14 @@ BeatVault-Official-Website/
 ├── features.html                     # Capabilities, 4-stage pipeline, Windows vs Android parity
 ├── downloads.html                    # Platform-separated releases, SHA256 hashes & source CLI
 ├── docs.html                         # Architecture layers, HTTP loopback bridge & storage paths
+├── 404.html                          # Branded fallback route page
+├── .github/workflows/ci.yml          # Automated JS, CSP hash, and Vite production build gate
 ├── src/
 │   ├── config/
-│   │   └── releases.js               # Single source of truth for GitHub repo & fallback release URLs
+│   │   ├── releases.js               # Single source of truth for GitHub repo & fallback release URLs
+│   │   └── themes.js                 # Shared Obsidian Sonic Studio accent palette (WCAG calibrated)
 │   ├── scripts/
-│   │   ├── main.js                   # Shared theme toggle, mobile nav drawer, lightbox, release hydration
+│   │   ├── main.js                   # Theme + meta sync, mobile nav, scroll bar, WAI-ARIA tabs, lightbox
 │   │   ├── home.js                   # Home console player/vinyl/lyrics/theme & screenshot filter logic
 │   │   ├── features.js               # Pipeline tabs, accent switcher, vault rescan & mini-player logic
 │   │   ├── downloads.js              # Platform spotlight toggle, source CLI tabs & live release feed
@@ -45,8 +48,12 @@ BeatVault-Official-Website/
 │   └── styles/
 │       └── main.css                  # Compiled Tailwind CSS entry + GPU-composited studio animations
 ├── public/
+│   ├── _headers                      # Cloudflare Pages security headers (CSP, XFO) & asset cache rules
+│   ├── robots.txt                    # Search crawler directives & sitemap reference
+│   ├── sitemap.xml                   # Canonical route index
+│   ├── site.webmanifest              # Web app metadata & icons
 │   └── assets/
-│       ├── images/                   # Optimized app logos, favicon & studio vinyl SVG covers
+│       ├── images/                   # Optimized app logos, multi-res favicon & studio vinyl SVG covers
 │       └── screenshots/              # Captured BeatVault Desktop (v1.7.2) & Android (v1.7.6) UI WebP previews
 ├── tailwind.config.js                # Obsidian Sonic design tokens (light/dark colors, type, spacing)
 ├── postcss.config.js
@@ -93,7 +100,7 @@ All release links and fallback metadata live in [`src/config/releases.js`](src/c
 ## Hosting & Binary Storage Recommendation
 
 ### Binary Hosting: Keep `.exe` & `.apk` on GitHub Releases
-Do **not** commit compiled installers (`BeatVault-Setup.exe` at ~31.5 MB, `BeatVault.exe` at ~29.9 MB, or the universal Android `.apk`) into the website Git repository or deploy them inside static web assets:
+Do **not** commit compiled installers (`BeatVault-Setup.exe` at ~35.3 MB, `BeatVault.exe` at ~34.6 MB, or the universal Android `.apk` at ~57.6 MB) into the website Git repository or deploy them inside static web assets:
 - Cloudflare Pages enforces a **25 MB maximum per individual file** (which both Windows binaries exceed).
 - Committing binaries bloats Git clone history and slows static CI/CD pushes.
 - **GitHub Releases** already hosts automated CI artifacts produced by `.github/workflows/build-release.yml` (`v*`) and `.github/workflows/build-android-apk.yml` (`android-v*`) with unlimited release download bandwidth, download counters, and built-in release digests — and `src/config/releases.js` connects straight to it.

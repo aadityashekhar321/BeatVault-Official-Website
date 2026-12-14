@@ -12,6 +12,7 @@ export default defineConfig({
         features: resolve(__dirname, 'features.html'),
         downloads: resolve(__dirname, 'downloads.html'),
         docs: resolve(__dirname, 'docs.html'),
+        notFound: resolve(__dirname, '404.html'),
       },
     },
   },

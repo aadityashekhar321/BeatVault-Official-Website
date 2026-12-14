@@ -1,0 +1,56 @@
+name: Verify Static Site Build & Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout BeatVault Official Website
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check JavaScript modules
+        run: |
+          node --check src/config/releases.js
+          node --check src/config/themes.js
+          node --check src/scripts/main.js
+          node --check src/scripts/home.js
+          node --check src/scripts/features.js
+          node --check src/scripts/downloads.js
+          node --check src/scripts/docs.js
+
+      - name: Production Vite build
+        run: npm run build
+
+      - name: Verify CSP inline script hash and built dist artifacts
+        run: |
+          python3 - <<'EOF'
+          import base64, hashlib, pathlib, re
+
+          headers = pathlib.Path('public/_headers').read_text(encoding='utf-8')
+          csp_hashes = re.findall(r"'(sha256-[A-Za-z0-9+/=]+)'", headers)
+          assert csp_hashes, "Missing SHA256 script hash in public/_headers"
+
+          for page in ['index.html', 'features.html', 'downloads.html', 'docs.html', '404.html']:
+              dist_file = pathlib.Path('dist') / page
+              assert dist_file.exists(), f"Missing built file: {dist_file}"
+              html = dist_file.read_text(encoding='utf-8')
+              inline_scripts = re.findall(r'<script>(.*?)</script>', html, re.DOTALL)
+              assert len(inline_scripts) == 1, f"{page}: expected 1 inline script, got {len(inline_scripts)}"
+              digest = 'sha256-' + base64.b64encode(hashlib.sha256(inline_scripts[0].encode('utf-8')).digest()).decode('ascii')
+              assert digest in csp_hashes, f"{page}: inline script digest {digest} missing from public/_headers"
+          print("All 5 built HTML pages and CSP SHA256 hashes verified cleanly.")
+          EOF

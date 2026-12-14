@@ -2,18 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 @layer base {
   [hidden] {
     display: none !important;
   }
 
-  html {
-    scroll-behavior: smooth;
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='dark']),
+  html.dark {
     color-scheme: dark;
   }
 
+  :root:has(> head > meta[name='color-scheme'][content='light']),
   html:not(.dark) {
     color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -86,7 +101,7 @@
       );
   }
 
-  /* Scroll-driven header progress bar (progressive enhancement, GPU scaleX) */
+  /* Scroll-driven header progress bar (CSS native timeline + JS fallback) */
   .scroll-progress-line {
     position: absolute;
     inset-inline: 0;
@@ -104,7 +119,11 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+    html.bv-scroll-js .scroll-progress-line {
+      opacity: 0.9;
+    }
+
+    @supports (animation-timeline: scroll()) {
       .scroll-progress-line {
         opacity: 0.9;
         animation: bv-scroll-progress auto linear both;
@@ -119,7 +138,8 @@
     transform: scaleY(0.55);
   }
 
-  .eq-paused .eq-bar {
+  .eq-paused .eq-bar,
+  .bv-offscreen .eq-bar {
     animation-play-state: paused !important;
     transform: scaleY(0.32);
     transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
@@ -128,7 +148,6 @@
   @media (prefers-reduced-motion: no-preference) {
     .eq-bar {
       animation: bv-eq 0.95s ease-in-out infinite alternate;
-      will-change: transform;
     }
 
     .eq-bar-1 {
@@ -146,16 +165,19 @@
 
     .vinyl-spinning {
       animation: bv-vinyl-spin 2.4s linear infinite;
-      will-change: transform;
     }
 
-    .vinyl-paused {
+    .vinyl-paused,
+    .bv-offscreen.vinyl-spinning {
       animation-play-state: paused !important;
     }
 
     .hero-aura {
       animation: bv-aura-drift 9s ease-in-out infinite alternate;
-      will-change: transform, opacity;
+    }
+
+    .hero-aura.bv-offscreen {
+      animation-play-state: paused !important;
     }
 
     /* Tactile interactive cards (compositor translate + border only) */
@@ -182,9 +204,9 @@
       transform: scale(0.98);
     }
 
-    /* Above-the-fold hero staggered entrance */
-    [data-hero-stagger] {
-      animation: bv-rise-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    /* Above-the-fold hero staggered entrance (uses backwards fill so hover stays unblocked) */
+    html.bv-js [data-hero-stagger] {
+      animation: bv-rise-in 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
       animation-delay: calc(var(--hero-i, 0) * 65ms);
     }
   }
@@ -194,13 +216,27 @@
     width: 100%;
     height: 100%;
     transform-origin: left center;
-    will-change: transform;
     transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Section & staggered grid reveals (opt-in motion, safe static fallback) */
+  /* Non-color active state underline helper for WAI-ARIA tab buttons */
+  [role='tab'] {
+    position: relative;
+  }
+
+  [role='tab'][aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 10%;
+    inset-block-end: 0;
+    border-block-end: 2px solid currentColor;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  /* Section & staggered grid reveals (gated by html.bv-js so no-JS remains visible) */
   @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
+    html.bv-js [data-reveal] {
       opacity: 0;
       transform: translateY(16px);
       transition:
@@ -208,12 +244,12 @@
         transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    [data-reveal='visible'] {
+    html.bv-js [data-reveal='visible'] {
       opacity: 1;
       transform: translateY(0);
     }
 
-    [data-reveal-group] > * {
+    html.bv-js [data-reveal-group] > * {
       opacity: 0;
       transform: translateY(14px);
       transition:
@@ -223,14 +259,14 @@
       transition-delay: calc(var(--bv-i, 0) * 45ms);
     }
 
-    [data-reveal='visible'] [data-reveal-group] > *,
-    [data-reveal-group][data-reveal='visible'] > * {
+    html.bv-js [data-reveal='visible'] [data-reveal-group] > *,
+    html.bv-js [data-reveal-group][data-reveal='visible'] > * {
       opacity: 1;
       transform: translateY(0);
     }
 
-    [data-reveal='visible'] [data-reveal-group] > .bv-card-interactive:hover,
-    [data-reveal-group][data-reveal='visible'] > .bv-card-interactive:hover {
+    html.bv-js [data-reveal='visible'] [data-reveal-group] > .bv-card-interactive:hover,
+    html.bv-js [data-reveal-group][data-reveal='visible'] > .bv-card-interactive:hover {
       transform: translateY(-2px);
       transition-delay: 0ms;
     }
@@ -338,13 +374,6 @@
       transition-duration: 100ms;
     }
   }
-
-  /* Transient content swap pulse applied by JS via Web Animations API */
-  .bv-panel-swap {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: bv-swap-fade 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-  }
 }
 
 @keyframes bv-scroll-progress {
@@ -360,17 +389,6 @@
   from {
     opacity: 0;
     transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes bv-swap-fade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
