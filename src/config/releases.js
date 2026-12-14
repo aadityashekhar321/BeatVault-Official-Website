@@ -53,9 +53,9 @@ export const RELEASES_FALLBACK = {
     apk: {
       filename: 'BeatVault-v1.7.6-android.apk',
       label: 'Android APK (Universal Signed)',
-      sizeLabel: '57.6 MB',
-      bytes: 60416796,
-      sha256: 'f77a0e4a3556a1531d8e3939740af5e5f7ca593f7c3260bf9fcf196827194a1b',
+      sizeLabel: '57.7 MB',
+      bytes: 60499817,
+      sha256: '527a2b3e01bb08d55351615bb0f9c9674a6945a3ce1ac20bfd1ac077770d394f',
       url: 'https://github.com/aadityashekhar321/BeatVault/releases/download/android-v1.7.6/BeatVault-v1.7.6-android.apk',
     },
     publishedAt: null,
