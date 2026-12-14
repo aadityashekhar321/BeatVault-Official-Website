@@ -113,8 +113,20 @@ test.describe('BeatVault Official Website E2E', () => {
       expect(brokenImgs, `Broken eager images on ${route}`).toEqual([]);
 
       await page.setViewportSize({ width: 390, height: 844 });
-      const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-      expect(hasOverflow, `Horizontal overflow on mobile for ${route}`).toBe(false);
+      const overflowDetail = await page.evaluate(() => {
+        const vw = window.innerWidth;
+        const sw = document.documentElement.scrollWidth;
+        if (sw <= vw + 1) return null;
+        const offenders = [];
+        for (const el of document.querySelectorAll('*')) {
+          const r = el.getBoundingClientRect();
+          if (r.right > vw + 1 && r.width > 0 && r.height > 0) {
+            offenders.push(`${el.tagName.toLowerCase()}#${el.id}.${String(el.className).slice(0, 40)}(right=${Math.round(r.right)})`);
+          }
+        }
+        return { vw, sw, offenders: offenders.slice(0, 6) };
+      });
+      expect(overflowDetail, `Horizontal overflow on mobile for ${route}: ${JSON.stringify(overflowDetail)}`).toBeNull();
     }
 
     const res404 = await page.goto('/nonexistent-route-check', { waitUntil: 'domcontentloaded' });

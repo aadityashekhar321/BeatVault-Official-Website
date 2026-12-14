@@ -81,7 +81,7 @@
     <!-- Hero Bento Header -->
     <section class="studio-grid border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 py-14 md:py-20">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <div class="lg:col-span-7" data-hero-stagger style="--hero-i: 0;">
+        <div class="lg:col-span-7 min-w-0" data-hero-stagger style="--hero-i: 0;">
           <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Studio Capabilities &amp; Parity</span>
           <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface mt-2 mb-gutter-md">
             Built for clean, complete music libraries.
@@ -100,7 +100,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md" data-hero-stagger style="--hero-i: 1;">
+        <div class="lg:col-span-5 min-w-0 grid grid-cols-2 gap-gutter-md" data-hero-stagger style="--hero-i: 1;">
           <div class="bv-card-interactive p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary/60 dark:hover:border-dark-primary/60">
             <img src="./assets/screenshots/desktop-artwork.webp" width="1280" height="800" alt="BeatVault desktop vinyl artwork view" class="w-full h-36 object-cover rounded mb-3"/>
             <div class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Windows Studio</div>
@@ -142,7 +142,7 @@
           </button>
         </div>
 
-        <div id="stage-detail-card" role="tabpanel" aria-labelledby="stage-tab-extract" tabindex="0" class="lg:col-span-7 p-gutter-xl rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div id="stage-detail-card" role="tabpanel" aria-labelledby="stage-tab-extract" tabindex="0" class="lg:col-span-7 min-w-0 p-gutter-xl rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <code id="stage-module" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">platform_service.py + spotify_service.py</code>
             <span id="stage-latency" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4 Platforms • Keyless + Pathfinder</span>
@@ -173,7 +173,7 @@
     <section class="py-16 bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant/60 dark:border-dark-outline-variant/60" data-reveal>
       <div data-reveal-group class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
         <!-- Accent Theme Preview Card -->
-        <div class="lg:col-span-5 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-6">
+        <div class="lg:col-span-5 min-w-0 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-6">
           <div>
             <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase">4 Persistent Studio Accents</span>
             <h3 class="font-display text-title-lg mt-1">Adaptive Artwork &amp; Console Glow</h3>
@@ -199,7 +199,7 @@
         </div>
 
         <!-- Duplicate Vault Scanner Card -->
-        <div class="lg:col-span-7 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4">
+        <div class="lg:col-span-7 min-w-0 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
               <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary uppercase">duplicate_detector.py</span>
@@ -230,7 +230,7 @@
         </div>
 
         <!-- Mini-Player Demo Card -->
-        <div id="mini-player-card" class="lg:col-span-6 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4">
+        <div id="mini-player-card" class="lg:col-span-6 min-w-0 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <img id="mini-track-art" src="./assets/images/cover-sonic.svg" width="56" height="56" alt="Active preview cover art" class="w-14 h-14 rounded-lg object-cover shrink-0"/>
@@ -266,7 +266,7 @@
         </div>
 
         <!-- Interactive Synced Karaoke Preview Card -->
-        <div class="lg:col-span-6 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+        <div class="lg:col-span-6 min-w-0 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase">Interactive Synced Lyrics</span>
             <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click a line</span>
