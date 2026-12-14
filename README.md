@@ -34,7 +34,12 @@ BeatVault-Official-Website/
 ├── downloads.html                    # Platform-separated releases, SHA256 hashes & source CLI
 ├── docs.html                         # Architecture layers, HTTP loopback bridge & storage paths
 ├── 404.html                          # Branded fallback route page
-├── .github/workflows/ci.yml          # Automated JS, CSP hash, and Vite production build gate
+├── playwright.config.js              # Playwright Chromium E2E test runner config
+├── .github/workflows/ci.yml          # Automated JS, CSP hash, Vite build & Playwright E2E CI
+├── tests/
+│   └── e2e/
+│       ├── preview-with-headers.mjs  # Local dist/ preview server enforcing Cloudflare _headers CSP
+│       └── site.spec.js              # Multi-route interactive, WAI-ARIA, animation & release E2E suite
 ├── src/
 │   ├── config/
 │   │   ├── releases.js               # Single source of truth for GitHub repo & fallback release URLs
@@ -80,6 +85,10 @@ npm run build
 
 # 4. Preview the compiled dist/ build locally
 npm run preview
+
+# 5. (Optional locally; runs automatically in GitHub Actions CI) Run Playwright E2E tests
+npx playwright install chromium
+npm run test:e2e
 ```
 
 `vite.config.js` configures `base: './'`, ensuring generated HTML/CSS/JS work cleanly on root custom domains as well as repository subpaths (such as `https://<username>.github.io/<repo>/`).
