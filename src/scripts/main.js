@@ -1,7 +1,7 @@
 import { GITHUB_CONFIG, RELEASES_FALLBACK, fetchLiveReleases } from '../config/releases.js';
 
 const THEME_KEY = 'bv-site-theme';
-const RELEASE_CACHE_KEY = 'bv-live-releases-v1';
+const RELEASE_CACHE_KEY = `bv-live-releases-v2-${RELEASES_FALLBACK.windows.version}-${RELEASES_FALLBACK.android.version}`;
 const RELEASE_CACHE_TTL_MS = 5 * 60 * 1000;
 
 document.documentElement.classList.add('bv-js');
