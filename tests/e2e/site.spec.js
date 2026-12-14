@@ -129,11 +129,11 @@ test.describe('BeatVault Official Website E2E', () => {
       expect(overflowDetail, `Horizontal overflow on mobile for ${route}: ${JSON.stringify(overflowDetail)}`).toBeNull();
     }
 
+    await guards.assertClean();
+
     const res404 = await page.goto('/nonexistent-route-check', { waitUntil: 'domcontentloaded' });
     expect(res404?.status()).toBe(404);
     await expect(page.locator('h1')).toContainText('Track missing from the vault.');
-
-    await guards.assertClean();
   });
 
   test('theme toggle updates <meta name="color-scheme"> and persists across reloads', async ({ page }) => {
