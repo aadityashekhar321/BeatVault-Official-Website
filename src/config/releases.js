@@ -47,15 +47,15 @@ export const RELEASES_FALLBACK = {
   android: {
     tag: 'android-v1.7.7',
     version: '1.7.7',
-    versionCode: 177,
+    versionCode: 178,
     platform: 'Android 7.0+ (API 24+ • Signed Release APK)',
     releasePageUrl: 'https://github.com/aadityashekhar321/BeatVault/releases/tag/android-v1.7.7',
     apk: {
       filename: 'BeatVault-v1.7.7-android.apk',
       label: 'Android APK (Universal Signed)',
       sizeLabel: '57.7 MB',
-      bytes: 60501950,
-      sha256: 'f138175677f4eb565a46f28ba9a2d5a0e4f0c3e35c3adde59c5808122fe19237',
+      bytes: 60504108,
+      sha256: 'c3f9093ff1b6699d754848ec1850d8b318ebd90e0d003d97f0562ea14bf42103',
       url: 'https://github.com/aadityashekhar321/BeatVault/releases/download/android-v1.7.7/BeatVault-v1.7.7-android.apk',
     },
     publishedAt: null,
