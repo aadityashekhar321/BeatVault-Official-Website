@@ -145,20 +145,20 @@
         <div id="stage-detail-card" role="tabpanel" aria-labelledby="stage-tab-extract" tabindex="0" class="lg:col-span-7 min-w-0 p-gutter-xl rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
             <code id="stage-module" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">platform_service.py + spotify_service.py</code>
-            <span id="stage-latency" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4 Platforms • Keyless + Pathfinder</span>
+            <span id="stage-latency" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4 Platforms + Direct Search</span>
           </div>
-          <h3 id="stage-title" class="font-display text-headline-md mb-3">Multi-Platform Metadata &amp; Track Resolution</h3>
+          <h3 id="stage-title" class="font-display text-headline-md mb-3">Multi-Platform Links &amp; No-Link Song Search</h3>
           <p id="stage-desc" class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
-            Paste any Spotify playlist, album, or track URL—BeatVault parses Spotify embed metadata plus Pathfinder GraphQL pagination for complete &gt;100-track lists without developer API keys. Also resolves YouTube / YouTube Music, Apple Music, SoundCloud URLs, and direct search queries.
+            Paste any Spotify playlist, album, or track URL—BeatVault parses Spotify embed metadata plus Pathfinder GraphQL pagination for complete &gt;100-track lists without developer API keys. Prefer no link at all? Type any song or artist name for Direct Song Search (600×600 cover art + preview) on both Desktop and Android.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-label-sm">
             <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
               <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">INPUT</div>
-              <div id="stage-input" class="text-light-on-surface dark:text-dark-on-surface">Playlist / Album / Search</div>
+              <div id="stage-input" class="text-light-on-surface dark:text-dark-on-surface">URL or Song Name (No Link)</div>
             </div>
             <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
               <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">ENGINE</div>
-              <div id="stage-engine" class="text-light-primary dark:text-dark-primary">yt-dlp + Embed + Pathfinder</div>
+              <div id="stage-engine" class="text-light-primary dark:text-dark-primary">yt-dlp + Pathfinder + Search</div>
             </div>
             <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
               <div class="text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">OUTPUT</div>
@@ -305,6 +305,11 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-light-outline-variant/50 dark:divide-dark-outline-variant/50 text-body-md">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold">Link &amp; Direct Song Search</td>
+              <td class="px-5 py-3.5">&gt;100-track playlists (Spotify, YouTube, Apple, SoundCloud) + link-free <code class="font-mono text-mono-sm">search_single_song</code> (top 6 tracks)</td>
+              <td class="px-5 py-3.5">&gt;100-track links + <code class="font-mono text-mono-sm">ACTION_SEND</code> share intent + link-free <code class="font-mono text-mono-sm">search_single_song</code> (top 8 tracks)</td>
+            </tr>
             <tr>
               <td class="px-5 py-3.5 font-semibold">Application Shell</td>
               <td class="px-5 py-3.5">PyWebView 5 + Edge WebView2 (plus <code class="font-mono text-mono-sm">--browser</code>)</td>

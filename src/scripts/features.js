@@ -4,11 +4,11 @@ import { animateSwap, formatClockTime, initSeekBar, prefersReducedMotion } from 
 const PIPELINE_STAGES = {
   extract: {
     module: 'platform_service.py + spotify_service.py',
-    badge: '4 Platforms • Keyless + Pathfinder',
-    title: 'Multi-Platform Metadata & Track Resolution',
-    desc: 'Paste any Spotify playlist, album, or track URL—BeatVault parses Spotify embed metadata plus Pathfinder GraphQL pagination for complete >100-track lists without developer API keys. Also resolves YouTube / YouTube Music, Apple Music, SoundCloud URLs, and direct search queries.',
-    input: 'Playlist / Album / Search',
-    engine: 'yt-dlp + Embed + Pathfinder',
+    badge: '4 Platforms + Direct Search',
+    title: 'Multi-Platform Links & No-Link Song Search',
+    desc: 'Paste any Spotify playlist, album, or track URL—BeatVault parses Spotify embed metadata plus Pathfinder GraphQL pagination for complete >100-track lists without developer API keys. Prefer no link at all? Type any song or artist name for Direct Song Search (600×600 cover art + preview) on both Desktop and Android.',
+    input: 'URL or Song Name (No Link)',
+    engine: 'yt-dlp + Pathfinder + Search',
     output: 'Normalized Track List',
   },
   workers: {

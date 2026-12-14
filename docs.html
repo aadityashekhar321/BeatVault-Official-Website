@@ -111,7 +111,7 @@
               <span id="layer-runtime" class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Python 3.11 • Shared Desktop &amp; Mobile</span>
             </div>
             <p id="layer-desc" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
-              Handles keyless Spotify embed parsing + Pathfinder GraphQL pagination, YouTube/YouTube Music, Apple Music, SoundCloud extraction, ThreadPoolExecutor downloads with pause/resume/cancel events, fuzzy folder duplicate checks, and ID3v2.3 + LRCLIB tagging.
+              Handles keyless Spotify embed parsing + Pathfinder GraphQL pagination, YouTube/YouTube Music, Apple Music, SoundCloud extraction, no-link Direct Song Search (search_single_song), ThreadPoolExecutor downloads with pause/resume/cancel events, fuzzy folder duplicate checks, and ID3v2.3 + LRCLIB tagging.
             </p>
             <div class="grid grid-cols-1 gap-3 font-mono text-mono-sm">
               <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
@@ -150,6 +150,7 @@
             <div role="tablist" aria-label="Loopback endpoints" class="flex flex-wrap gap-1">
               <button id="api-tab-health" type="button" role="tab" aria-selected="true" data-api="health" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary">/api/health</button>
               <button id="api-tab-playlist" type="button" role="tab" aria-selected="false" data-api="playlist" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/load_playlist</button>
+              <button id="api-tab-search" type="button" role="tab" aria-selected="false" data-api="search" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/search_single_song</button>
               <button id="api-tab-download" type="button" role="tab" aria-selected="false" data-api="download" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/start_download</button>
               <button id="api-tab-stream" type="button" role="tab" aria-selected="false" data-api="stream" class="api-tab px-2.5 py-1 rounded-sm font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/api/stream</button>
             </div>

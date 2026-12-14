@@ -9,7 +9,7 @@ const LAYER_DATA = {
     modules: 'platform_service.py, spotify_service.py, downloader.py, lyrics_service.py, duplicate_detector.py',
     bridge: 'AppAPI / AndroidAppAPI',
     output: 'MP3 (128/192/320k CBR) / FLAC + .lrc',
-    desc: 'Handles keyless Spotify embed parsing + Pathfinder GraphQL pagination, YouTube/YouTube Music, Apple Music, SoundCloud extraction, ThreadPoolExecutor downloads with pause/resume/cancel events, fuzzy folder duplicate checks, and ID3v2.3 + LRCLIB tagging.',
+    desc: 'Handles keyless Spotify embed parsing + Pathfinder GraphQL pagination, YouTube/YouTube Music, Apple Music, SoundCloud extraction, no-link Direct Song Search (search_single_song), ThreadPoolExecutor downloads with pause/resume/cancel events, fuzzy folder duplicate checks, and ID3v2.3 + LRCLIB tagging.',
   },
   desktop: {
     pill: 'desktop',
@@ -66,6 +66,28 @@ function buildApiEndpoints(androidVersion = RELEASES_FALLBACK.android.version) {
       m1: 'AppAPI / AndroidAppAPI.load_playlist()',
       m2: '200 OK • Embed + Pathfinder',
       m3: 'Desktop & Android',
+    },
+    search: {
+      method: 'POST /api/search_single_song',
+      json: `{
+  "success": true,
+  "tracks": [
+    {
+      "index": 1,
+      "id": "direct_1049281",
+      "title": "Midnight Telemetry",
+      "artist": "Kaelen Vance",
+      "album": "Signal Horizon",
+      "duration_ms": 222000,
+      "duration_formatted": "3:42",
+      "cover_url": "https://is1-ssl.mzstatic.com/.../600x600bb.jpg",
+      "status": "queued"
+    }
+  ]
+}`,
+      m1: 'AppAPI / AndroidAppAPI.search_single_song()',
+      m2: 'No Link Needed • Song Name Query',
+      m3: 'Desktop (Top 6) & Android (Top 8)',
     },
     download: {
       method: 'POST /api/start_download',

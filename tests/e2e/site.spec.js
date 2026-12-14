@@ -318,6 +318,12 @@ test.describe('BeatVault Official Website E2E', () => {
     await expect(page.locator('#api-json')).toContainText('"platform_name": "Spotify"');
     await expect(page.locator('#api-json')).toContainText('"duration_ms": 222000');
 
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#api-detail-panel')).toHaveAttribute('aria-labelledby', 'api-tab-search');
+    await expect(page.locator('#api-method')).toHaveText('POST /api/search_single_song');
+    await expect(page.locator('#api-json')).toContainText('"id": "direct_1049281"');
+    await expect(page.locator('#api-json')).toContainText('600x600bb.jpg');
+
     await guards.assertClean();
   });
 });
