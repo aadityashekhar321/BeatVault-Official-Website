@@ -239,7 +239,7 @@ test.describe('BeatVault Official Website E2E', () => {
     const dialog = page.locator('#screenshot-dialog');
     await expect(dialog).toBeVisible();
     for (let i = 0; i < 6; i += 1) {
-      await expect(page.locator('#lightbox-badge')).toHaveText('WINDOWS V1.7.4');
+      await expect(page.locator('#lightbox-badge')).toHaveText('WINDOWS V1.7.5');
       await page.keyboard.press('ArrowRight');
     }
     await page.keyboard.press('Escape');
