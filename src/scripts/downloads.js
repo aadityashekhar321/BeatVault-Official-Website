@@ -12,7 +12,7 @@ python main.py`,
 cd BeatVault
 python -m venv venv
 pip install -r requirements.txt
-# Run 190 desktop tests + launch browser UI bridge on port 8080
+# Run 191 desktop tests + launch browser UI bridge on port 8080
 python run_tests.py
 python main.py --browser --port 8080`,
   android: `# Requires JDK 17, Android SDK 35 & Gradle 8.9 (Python 3.11 for Chaquopy)
