@@ -10,8 +10,8 @@
 [![Website CI](https://github.com/aadityashekhar321/BeatVault-Official-Website/actions/workflows/ci.yml/badge.svg)](https://github.com/aadityashekhar321/BeatVault-Official-Website/actions/workflows/ci.yml)
 [![Stack](https://img.shields.io/badge/Stack-Vite%206%20%7C%20Tailwind%203.4%20%7C%20ESM-68DCA6?style=flat-square)](package.json)
 [![Playwright E2E](https://img.shields.io/badge/Playwright-8%20E2E%20Tests-2EAD33?style=flat-square&logo=playwright)](tests/e2e/site.spec.js)
-[![Windows Release](https://img.shields.io/badge/Windows-v1.7.8-10b981?style=flat-square&logo=github)](https://github.com/aadityashekhar321/BeatVault/releases/tag/v1.7.8)
-[![Android Release](https://img.shields.io/badge/Android-android--v1.7.9-3198DC?style=flat-square&logo=android)](https://github.com/aadityashekhar321/BeatVault/releases/tag/android-v1.7.9)
+[![Windows Release](https://img.shields.io/badge/Windows-v1.7.9-10b981?style=flat-square&logo=github)](https://github.com/aadityashekhar321/BeatVault/releases/tag/v1.7.9)
+[![Android Release](https://img.shields.io/badge/Android-android--v1.7.10-3198DC?style=flat-square&logo=android)](https://github.com/aadityashekhar321/BeatVault/releases/tag/android-v1.7.10)
 
 [Live Website](https://beatvault-app.pages.dev/) • [Pages & Features](#pages--interactive-modules) • [Design & Security](#design-system-accessibility--security) • [Quick Start](#getting-started) • [Testing & CI](#testing-csp--ci) • [Release Sync](#release-sync--download-configuration) • [Deployment](#hosting--deployment)
 
@@ -28,8 +28,8 @@ This project lives in its own dedicated repository (`BeatVault-Official-Website`
 | **Live Production Website** | [beatvault-app.pages.dev](https://beatvault-app.pages.dev/) |
 | **Website Repository** | [aadityashekhar321/BeatVault-Official-Website](https://github.com/aadityashekhar321/BeatVault-Official-Website) |
 | **Main App Repository** | [aadityashekhar321/BeatVault](https://github.com/aadityashekhar321/BeatVault) |
-| **Windows Desktop GUI (`v1.7.8`)** | [`BeatVault/gui/`](https://github.com/aadityashekhar321/BeatVault/tree/main/gui) |
-| **Android APK Source (`android-v1.7.9`)** | [`BeatVault/BeatVault-Android/`](https://github.com/aadityashekhar321/BeatVault/tree/main/BeatVault-Android) |
+| **Windows Desktop GUI (`v1.7.9`)** | [`BeatVault/gui/`](https://github.com/aadityashekhar321/BeatVault/tree/main/gui) |
+| **Android APK Source (`android-v1.7.10`)** | [`BeatVault/BeatVault-Android/`](https://github.com/aadityashekhar321/BeatVault/tree/main/BeatVault-Android) |
 
 ---
 
@@ -39,7 +39,7 @@ Built with **Vite 6**, compiled **Tailwind CSS v3.4**, and modular **Vanilla ES 
 
 | Route | Script Module | Purpose & Key Interactive Elements |
 | :--- | :--- | :--- |
-| [`index.html`](index.html) | [`src/scripts/home.js`](src/scripts/home.js) | Hero studio preview console (4 switchable accent themes, rotating vinyl view, synced lyrics panel, keyboard-accessible seekbar), Desktop (`v1.7.8`) & Android (`v1.7.9`) screenshot showcase with native `<dialog>` lightbox, and quick download cards. |
+| [`index.html`](index.html) | [`src/scripts/home.js`](src/scripts/home.js) | Hero studio preview console (4 switchable accent themes, rotating vinyl view, synced lyrics panel, keyboard-accessible seekbar), Desktop (`v1.7.9`) & Android (`v1.7.10`) screenshot showcase with native `<dialog>` lightbox, and quick download cards. |
 | [`features.html`](features.html) | [`src/scripts/features.js`](src/scripts/features.js) | Interactive 4-stage archival pipeline explorer (`platform_service.py`, `downloader.py`, FFmpeg / `ffmpeg-kit-audio` JNI, Mutagen + LRCLIB), accent theme switcher, duplicate vault rescan simulation, mini-player demo, synced lyrics demo, and Windows vs Android parity matrix. |
 | [`downloads.html`](downloads.html) | [`src/scripts/downloads.js`](src/scripts/downloads.js) | Platform spotlight switcher (`v*` Windows vs `android-v*` Android), live GitHub Releases API hydration with static fallback, one-click **SHA-256 checksum copy buttons**, source/test CLI tabs, and recent changelog feed. |
 | [`docs.html`](docs.html) | [`src/scripts/docs.js`](src/scripts/docs.js) | Architecture layer inspector (Core Python, Windows PyWebView Shell, Android Chaquopy/Kotlin Bridge), interactive loopback HTTP route explorer (`/api/health`, `/api/load_playlist`, `/api/search_single_song`, `/api/start_download`, `/api/stream`), HTTP 206 byte-range scrubber demo, and OS storage paths. |
@@ -87,7 +87,7 @@ BeatVault-Official-Website/
 │   ├── site.webmanifest              # Web manifest & app icons
 │   └── assets/
 │       ├── images/                   # Brand marks, favicons & 4 studio vinyl SVG covers
-│       └── screenshots/              # Desktop (v1.7.8) & Android (v1.7.9) WebP captures
+│       └── screenshots/              # Desktop (v1.7.9) & Android (v1.7.10) WebP captures
 ├── tests/
 │   └── e2e/
 │       ├── preview-with-headers.mjs  # Local dist/ HTTP server enforcing public/_headers rules
@@ -165,7 +165,7 @@ All repository metadata and release hydration logic live in [`src/config/release
 
 ### Keep Binaries on GitHub Releases
 
-Do **not** commit compiled installers or APKs (`BeatVault-Setup.exe` at ~35.5 MB, `BeatVault.exe` at ~34.7 MB, or `BeatVault-v1.7.9-android.apk` at ~57.8 MB) into this website repository:
+Do **not** commit compiled installers or APKs (`BeatVault-Setup.exe` at ~35.5 MB, `BeatVault.exe` at ~34.8 MB, or `BeatVault-v1.7.10-android.apk` at ~57.8 MB) into this website repository:
 - Cloudflare Pages enforces a **25 MB maximum file size** per static asset.
 - Storing binaries in Git bloats repository clones and slows CI builds.
 - **GitHub Releases** hosts automated CI builds from BeatVault's `build-release.yml` (`v*`) and `build-android-apk.yml` (`android-v*`) pipelines with native asset digests and download links consumed directly by `src/config/releases.js`.
