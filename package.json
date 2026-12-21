@@ -1,6 +1,6 @@
 {
   "name": "beatvault-official-website",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "private": true,
   "description": "Official product launch website for BeatVault — Multi-Platform Music Archival, Synced Lyrics Workstation & Native Android App",
   "type": "module",
