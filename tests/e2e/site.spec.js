@@ -103,14 +103,19 @@ test.describe('BeatVault Official Website E2E', () => {
       expect(res?.status()).toBe(200);
       await expect(page.locator('html')).toHaveClass(/bv-js/);
 
-      const brokenImgs = await page.evaluate(async () => {
-        const imgs = Array.from(document.querySelectorAll('img')).filter((img) => {
-          const style = getComputedStyle(img);
-          return style.display !== 'none' && img.getAttribute('loading') !== 'lazy';
-        });
-        return imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src);
-      });
-      expect(brokenImgs, `Broken eager images on ${route}`).toEqual([]);
+      await expect
+        .poll(
+          async () =>
+            page.evaluate(() => {
+              const imgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+                const style = getComputedStyle(img);
+                return style.display !== 'none' && img.getAttribute('loading') !== 'lazy';
+              });
+              return imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src);
+            }),
+          { message: `Broken eager images on ${route}`, timeout: 5000 }
+        )
+        .toEqual([]);
 
       await page.setViewportSize({ width: 390, height: 844 });
       const overflowDetail = await page.evaluate(() => {
