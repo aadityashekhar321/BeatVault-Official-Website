@@ -6,7 +6,9 @@
   <meta name="color-scheme" content="dark light"/>
   <title>Page Not Found — BeatVault</title>
   <meta name="description" content="Requested page not found on BeatVault Official Website. Return to Overview, Features, Downloads, or Architecture Docs."/>
-  <meta name="robots" content="noindex"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)"/>
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)"/>
   <link rel="icon" href="./assets/images/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="./assets/images/logo-192.png"/>
   <link rel="manifest" href="./site.webmanifest"/>
@@ -21,7 +23,7 @@
 <body class="min-h-screen flex flex-col bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-sans antialiased">
   <header class="sticky top-0 z-40 h-16 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-md">
-      <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+      <a href="./" class="flex items-center gap-gutter-sm shrink-0">
         <img src="./assets/images/logo-mark.webp" width="32" height="32" alt="BeatVault logo" class="w-8 h-8 rounded object-contain"/>
         <span class="font-display text-title-lg tracking-tight">BeatVault</span>
       </a>
@@ -40,9 +42,9 @@
         The URL you requested does not match a page on the BeatVault Official Website. Jump straight to the downloads matrix, feature showcase, or documentation below.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="./index.html" class="bv-btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg">Overview</a>
-        <a href="./downloads.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-label-lg">Downloads</a>
-        <a href="./docs.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-label-lg">Docs</a>
+        <a href="./" class="bv-btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg">Overview</a>
+        <a href="./downloads" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-label-lg">Downloads</a>
+        <a href="./docs" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-label-lg">Docs</a>
       </div>
     </div>
   </main>

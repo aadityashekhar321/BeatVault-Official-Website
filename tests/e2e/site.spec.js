@@ -326,4 +326,58 @@ test.describe('BeatVault Official Website E2E', () => {
 
     await guards.assertClean();
   });
+
+  test('technical SEO metadata, clean canonical URLs, JSON-LD, FAQ, sitemap, and robots work cleanly', async ({ page, request }) => {
+    const guards = await attachGuards(page);
+
+    const routes = [
+      { path: '/', canonical: 'https://beatvault-app.pages.dev/' },
+      { path: '/features', canonical: 'https://beatvault-app.pages.dev/features' },
+      { path: '/downloads', canonical: 'https://beatvault-app.pages.dev/downloads' },
+      { path: '/docs', canonical: 'https://beatvault-app.pages.dev/docs' },
+    ];
+
+    for (const r of routes) {
+      const res = await page.goto(r.path, { waitUntil: 'domcontentloaded' });
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', r.canonical);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', r.canonical);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        'https://beatvault-app.pages.dev/assets/images/og-preview.png'
+      );
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index,\s*follow/i);
+      await expect(page.locator('h1')).toHaveCount(1);
+
+      const ldText = await page.locator('script[type="application/ld+json"]').first().textContent();
+      expect(() => JSON.parse(ldText || '')).not.toThrow();
+
+      const dotHtmlInternalLinks = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('a[href]'))
+          .map((a) => a.getAttribute('href') || '')
+          .filter((href) => /^\.\/(?:index|features|downloads|docs)\.html$/.test(href))
+      );
+      expect(dotHtmlInternalLinks, `Internal .html redirect links found on ${r.path}`).toEqual([]);
+    }
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const firstFaq = page.locator('#faq details').first();
+    await firstFaq.locator('summary').click();
+    await expect(firstFaq).toHaveAttribute('open', '');
+
+    const ogImgRes = await request.get('/assets/images/og-preview.png');
+    expect(ogImgRes.status()).toBe(200);
+
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    expect(await robotsRes.text()).toContain('Sitemap: https://beatvault-app.pages.dev/sitemap.xml');
+
+    const sitemapRes = await request.get('/sitemap.xml');
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain('https://beatvault-app.pages.dev/downloads');
+    expect(sitemapXml).not.toContain('.html');
+
+    await guards.assertClean();
+  });
 });

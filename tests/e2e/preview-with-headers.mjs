@@ -52,7 +52,16 @@ const server = http.createServer((req, res) => {
   let filePath = safePath;
   let statusCode = 200;
 
-  if (!safePath.startsWith(distDir) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
+  if (safePath.startsWith(distDir)) {
+    if (fs.existsSync(safePath) && !fs.statSync(safePath).isDirectory()) {
+      filePath = safePath;
+    } else if (!path.extname(safePath) && fs.existsSync(`${safePath}.html`)) {
+      filePath = `${safePath}.html`;
+    } else {
+      statusCode = 404;
+      filePath = path.join(distDir, '404.html');
+    }
+  } else {
     statusCode = 404;
     filePath = path.join(distDir, '404.html');
   }

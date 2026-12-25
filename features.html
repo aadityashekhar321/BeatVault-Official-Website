@@ -4,22 +4,53 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="color-scheme" content="dark light"/>
-  <title>Features &amp; Audio Architecture — BeatVault</title>
-  <meta name="description" content="Explore BeatVault's multi-platform ingest engine, FFmpeg transcoding, LRCLIB synced lyrics, duplicate scanner, and Windows vs Android feature parity."/>
-  <link rel="canonical" href="https://beatvault-app.pages.dev/features.html"/>
-  <meta property="og:title" content="BeatVault Features &amp; Audio Pipeline"/>
-  <meta property="og:description" content="4-stage archival pipeline: keyless multi-platform resolution, 1x–4x parallel workers, FFmpeg MP3/FLAC encoding, and LRCLIB synced lyrics."/>
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)"/>
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)"/>
+  <title>Features &amp; 5-Band EQ Audio Pipeline — BeatVault (Windows &amp; Android)</title>
+  <meta name="description" content="Explore BeatVault features: keyless Spotify, YouTube Music, Apple Music &amp; SoundCloud ingest, direct song search, 5-band Web Audio EQ, duplicate scanner, and LRCLIB synced lyrics."/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <link rel="canonical" href="https://beatvault-app.pages.dev/features"/>
+  <meta property="og:site_name" content="BeatVault"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:title" content="BeatVault Features &amp; 5-Band EQ Audio Pipeline"/>
+  <meta property="og:description" content="4-stage archival pipeline: keyless multi-platform resolution, direct song search, 5-band EQ, FFmpeg MP3/FLAC encoding, and LRCLIB synced lyrics."/>
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://beatvault-app.pages.dev/features.html"/>
-  <meta property="og:image" content="https://beatvault-app.pages.dev/assets/images/logo-512.png"/>
+  <meta property="og:url" content="https://beatvault-app.pages.dev/features"/>
+  <meta property="og:image" content="https://beatvault-app.pages.dev/assets/images/og-preview.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="BeatVault Windows Desktop and Android app showcase"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="BeatVault Features &amp; Audio Pipeline"/>
-  <meta name="twitter:description" content="Compare Windows Desktop and Android APK capabilities, studio themes, duplicate folder scanning, and .lrc karaoke playback."/>
-  <meta name="twitter:image" content="https://beatvault-app.pages.dev/assets/images/logo-512.png"/>
+  <meta name="twitter:description" content="Compare Windows Desktop and Android APK capabilities, 5-band EQ, studio themes, duplicate folder scanning, and .lrc karaoke playback."/>
+  <meta name="twitter:image" content="https://beatvault-app.pages.dev/assets/images/og-preview.png"/>
+  <meta name="twitter:image:alt" content="BeatVault Windows Desktop and Android app showcase"/>
   <link rel="icon" href="./assets/images/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="./assets/images/logo-192.png"/>
   <link rel="manifest" href="./site.webmanifest"/>
   <script>(function(){try{var s=localStorage.getItem('bv-site-theme'),m=s==='light'?'light':'dark';document.documentElement.classList.toggle('dark',m==='dark');document.documentElement.classList.add('bv-js');var c=document.querySelector('meta[name="color-scheme"]');if(c)c.content=m;}catch(e){document.documentElement.classList.add('bv-js');}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://beatvault-app.pages.dev/features#webpage",
+        "url": "https://beatvault-app.pages.dev/features",
+        "name": "Features & 5-Band EQ Audio Pipeline — BeatVault",
+        "isPartOf": { "@id": "https://beatvault-app.pages.dev/#website" },
+        "description": "Feature comparison between BeatVault Windows Desktop and Android app, covering Home Mixes, Discover Charts, Playlists, 5-Band EQ, FFmpeg transcoding, and LRCLIB lyrics sync."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Overview", "item": "https://beatvault-app.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://beatvault-app.pages.dev/features" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"/>
@@ -33,17 +64,17 @@
 
   <header class="sticky top-0 z-40 h-16 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-background/85 dark:bg-dark-background/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto h-full px-gutter-md md:px-page-margin flex items-center justify-between gap-gutter-md">
-      <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+      <a href="./" class="flex items-center gap-gutter-sm shrink-0">
         <img src="./assets/images/logo-mark.webp" width="32" height="32" alt="BeatVault logo" class="w-8 h-8 rounded object-contain"/>
         <span class="font-display text-title-lg tracking-tight">BeatVault</span>
         <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-release-text="win.version">v1.8.2</span>
       </a>
 
       <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-md lg:gap-gutter-lg shrink-0">
-        <a href="./index.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Overview</a>
-        <a href="./features.html" aria-current="page" class="text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Features</a>
-        <a href="./downloads.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Downloads</a>
-        <a href="./docs.html" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Docs</a>
+        <a href="./" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Overview</a>
+        <a href="./features" aria-current="page" class="text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Features</a>
+        <a href="./downloads" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Downloads</a>
+        <a href="./docs" class="text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-1 transition-colors duration-state-change">Docs</a>
       </nav>
 
       <div class="flex items-center gap-gutter-sm shrink-0">
@@ -55,7 +86,7 @@
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
           <span>GitHub</span>
         </a>
-        <a href="./downloads.html" aria-label="Download BeatVault" class="bv-btn-press inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg">
+        <a href="./downloads" aria-label="Download BeatVault" class="bv-btn-press inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary text-label-lg">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
           <span class="hidden sm:inline">Download</span>
           <span class="hidden sm:inline" data-release-text="win.version">v1.8.2</span>
@@ -68,10 +99,10 @@
 
     <div id="mobile-menu" hidden class="mobile-drawer md:hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-md">
       <nav aria-label="Mobile" class="flex flex-col gap-gutter-sm">
-        <a href="./index.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Overview</a>
-        <a href="./features.html" aria-current="page" class="px-3 py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-lg text-light-primary dark:text-dark-primary">Features</a>
-        <a href="./downloads.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Downloads</a>
-        <a href="./docs.html" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Docs</a>
+        <a href="./" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Overview</a>
+        <a href="./features" aria-current="page" class="px-3 py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-label-lg text-light-primary dark:text-dark-primary">Features</a>
+        <a href="./downloads" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Downloads</a>
+        <a href="./docs" class="px-3 py-2.5 rounded text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">Docs</a>
       </nav>
     </div>
     <div class="scroll-progress-line" aria-hidden="true"></div>
@@ -90,11 +121,11 @@
             Every BeatVault component is engineered around local file ownership—combining keyless metadata extraction, FFmpeg transcoding, duplicate scanning, ID3v2.3 artwork tags, and LRCLIB synced karaoke playback across Windows and Android.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href="./downloads.html" class="bv-btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg hover:opacity-90 transition-opacity">
+            <a href="./downloads" class="bv-btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary text-label-lg hover:opacity-90 transition-opacity">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
               <span>Get BeatVault</span>
             </a>
-            <a href="./docs.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+            <a href="./docs" class="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-label-lg hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
               <span>Inspect Technical Stack</span>
             </a>
           </div>
@@ -102,12 +133,12 @@
 
         <div class="lg:col-span-5 min-w-0 grid grid-cols-2 gap-gutter-md" data-hero-stagger style="--hero-i: 1;">
           <div class="bv-card-interactive p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary/60 dark:hover:border-dark-primary/60">
-            <img src="./assets/screenshots/desktop-artwork.webp" width="1280" height="800" alt="BeatVault desktop vinyl artwork view" class="w-full h-36 object-cover rounded mb-3"/>
+            <img src="./assets/screenshots/desktop-artwork.webp" width="1280" height="800" fetchpriority="high" decoding="async" alt="BeatVault desktop vinyl artwork view" class="w-full h-36 object-cover rounded mb-3"/>
             <div class="font-mono text-label-sm text-light-primary dark:text-dark-primary">Windows Studio</div>
             <p class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">PyWebView 5 + Tray &amp; Global Media Keys</p>
           </div>
           <div class="bv-card-interactive p-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-tertiary/60 dark:hover:border-dark-tertiary/60">
-            <img src="./assets/screenshots/android-settings.webp" width="540" height="1169" alt="BeatVault Android save location picker view" class="w-full h-36 object-cover object-top rounded mb-3"/>
+            <img src="./assets/screenshots/android-settings.webp" width="540" height="1169" decoding="async" alt="BeatVault Android save location picker view" class="w-full h-36 object-cover object-top rounded mb-3"/>
             <div class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">Android App</div>
             <p class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Chaquopy 3.11 + Custom SAF Folder Picker</p>
           </div>
@@ -171,6 +202,7 @@
 
     <!-- Bento Interactive Grid: Accent Themes + Duplicate Vault + Mini-Player + Lyrics -->
     <section class="py-16 bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant/60 dark:border-dark-outline-variant/60" data-reveal>
+      <h2 class="sr-only">Interactive Feature Highlights</h2>
       <div data-reveal-group class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
         <!-- Accent Theme Preview Card -->
         <div class="lg:col-span-5 min-w-0 p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-6">
@@ -355,9 +387,9 @@
     <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
       <span>BeatVault • MIT License © 2026 Aaditya Shekhar</span>
       <div class="flex flex-wrap gap-5">
-        <a href="./index.html" class="hover:text-light-primary dark:hover:text-dark-primary">Overview</a>
-        <a href="./downloads.html" class="hover:text-light-primary dark:hover:text-dark-primary">Downloads</a>
-        <a href="./docs.html" class="hover:text-light-primary dark:hover:text-dark-primary">Docs</a>
+        <a href="./" class="hover:text-light-primary dark:hover:text-dark-primary">Overview</a>
+        <a href="./downloads" class="hover:text-light-primary dark:hover:text-dark-primary">Downloads</a>
+        <a href="./docs" class="hover:text-light-primary dark:hover:text-dark-primary">Docs</a>
         <a href="https://github.com/aadityashekhar321/BeatVault" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">App &amp; Android Repo</a>
         <a href="https://github.com/aadityashekhar321/BeatVault-Official-Website" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Website Repo</a>
       </div>
